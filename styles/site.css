@@ -47,7 +47,7 @@
   display: flex;
   align-items: center;
   gap: 32px;
-  padding: 0 var(--pad-x);
+  padding: 0 calc(var(--pad-x) + var(--cord-space)) 0 var(--pad-x);
   font-size: 13px;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   -webkit-backdrop-filter: blur(10px);
@@ -211,6 +211,8 @@
   height: 100%;
   object-fit: contain;
   object-position: bottom;
+  /* "someone turned the room light off" as --tp goes 0 → 1 */
+  filter: brightness(calc(1 - var(--tp) * 0.4)) contrast(calc(1 + var(--tp) * 0.08));
 }
 
 .sticker {
@@ -295,7 +297,7 @@
 .flip__edge {
   position: absolute;
   inset: 0;
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow: 0 1px 2px var(--shadow-soft);
 }
 .flip__edge--1 { left: 6px; right: 6px; transform: translateY(6px); }
 .flip__edge--2 { left: 13px; right: 13px; transform: translateY(12px); opacity: 0.8; }
@@ -321,7 +323,7 @@
 .flip__front {
   backface-visibility: hidden;
   box-shadow:
-    0 1px 1px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 1px 1px var(--shadow-soft),
     0 22px 40px -22px var(--shadow-ink);
 }
 .flip__shade {
@@ -398,6 +400,81 @@
 .strip a { color: inherit; text-decoration: none; }
 .strip a:hover { color: var(--ink); }
 .dot--live { width: 6px; height: 6px; }
+
+/* ================= pull-cord lamp ================= */
+.cord {
+  --cord-len: 92px;
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  right: clamp(6px, 1.2vw, 18px);
+  width: 44px;
+  height: calc(var(--cord-len) + 40px);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.cord__mount {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 12px;
+  height: 5px;
+  margin-left: -6px;
+  border-radius: 0 0 4px 4px;
+  background: var(--gold);
+}
+.cord__line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  height: var(--cord-len);
+  margin-left: -0.75px;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.cord__knob {
+  position: absolute;
+  top: calc(var(--cord-len) - 13px);
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  will-change: transform;
+}
+.cord__knob:active { cursor: grabbing; }
+.cord__bead {
+  width: 14px;
+  height: 18px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--gold) 30%, white),
+    var(--gold) 45%,
+    color-mix(in srgb, var(--gold) 50%, black)
+  );
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.25);
+  transition: transform 0.25s ease, box-shadow 0.6s ease;
+}
+.cord__knob:hover .cord__bead { transform: translateY(3px); }
+/* lights off: the knob glows so it's easy to find again */
+[data-theme="dark"] .cord__bead {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+@media (max-width: 560px) {
+  .cord { --cord-len: 80px; }
+}
 
 /* ================= placeholder anchors (replaced in later phases) ================= */
 .pending {

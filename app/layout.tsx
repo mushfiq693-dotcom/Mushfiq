@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScroll";
 import { SiteNav } from "@/components/nav/SiteNav";
+import { ThemeController } from "@/components/theme/ThemeController";
+import { PullCord } from "@/components/theme/PullCord";
+import { bootScript } from "@/lib/theme";
 import "./globals.css";
 import "@/styles/site.css";
 
@@ -21,9 +24,6 @@ export const metadata: Metadata = {
   description: "CSE undergrad at GSTU who builds full-stack products end to end.",
 };
 
-// Runs before first paint: lets CSS hide load-entrance elements only when JS is on.
-const bootScript = `document.documentElement.classList.add('js');`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -36,8 +36,11 @@ export default function RootLayout({
       </head>
       <body className={`${bricolage.variable} ${figtree.variable}`}>
         <SmoothScrollProvider>
-          <SiteNav />
-          {children}
+          <ThemeController>
+            <SiteNav />
+            <PullCord />
+            {children}
+          </ThemeController>
         </SmoothScrollProvider>
       </body>
     </html>

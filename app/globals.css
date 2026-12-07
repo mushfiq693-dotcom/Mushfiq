@@ -5,21 +5,24 @@
  * Design tokens: Sample A, "Riverine" (picked in Phase 0).
  *
  * 1. Palette primitives (--c-*) never change.
- * 2. Semantic tokens (--bg, --ink, ...) point at primitives per theme.
- *    Every component uses ONLY the semantic tokens, so switching
- *    [data-theme] on <html> (or tweening these vars in Phase 2)
- *    re-themes the whole site.
+ * 2. Light and dark sets (--*-light / --*-dark).
+ * 3. Semantic tokens (--bg, --ink, ...) MIX the two sets by --tp,
+ *    the theme progress: 0 = light, 1 = dark. Every component uses only
+ *    the semantic tokens, so moving --tp on <html> re-themes the whole
+ *    site, whether it is scrubbed by scroll or tweened by the pull-cord
+ *    (components/theme/ThemeController.tsx).
+ *    [data-theme] mirrors --tp (dark when >= 0.5) for non-colour tweaks.
  */
 :root {
   /* ---- palette primitives ---- */
   --c-river-mist: #e3eae4; /* light bg */
   --c-paper: #f8faf6; /* light surface (flip card) */
   --c-silt: #15241f; /* light ink */
-  --c-reed: #55685f; /* light muted */
+  --c-reed: #55685f; /* light muted (now derived: see --muted) */
   --c-monsoon-night: #0e1f1d; /* dark bg */
   --c-monsoon-surface: #172b28; /* dark surface */
   --c-foam: #e4ede8; /* dark ink */
-  --c-wet-slate: #8ea39b; /* dark muted */
+  --c-wet-slate: #8ea39b; /* dark muted (now derived: see --muted) */
   --c-mustard: #e3a92c; /* accent */
   --c-brass: #c9a24a; /* nameplates, handles */
 
@@ -29,11 +32,28 @@
   --door-3: #6e2434; /* Motion Graphics: Oxblood */
   --door-4: #d6c49e; /* Hackathons: Jute */
 
-  /* ---- semantic tokens: LIGHT (default) ---- */
-  --bg: var(--c-river-mist);
-  --surface: var(--c-paper);
-  --ink: var(--c-silt);
-  --muted: var(--c-reed);
+  /* ---- theme sets ---- */
+  --bg-light: var(--c-river-mist);
+  --bg-dark: var(--c-monsoon-night);
+  --surface-light: var(--c-paper);
+  --surface-dark: var(--c-monsoon-surface);
+  --ink-light: var(--c-silt);
+  --ink-dark: var(--c-foam);
+
+  /* ---- theme progress ---- */
+  --tp: 0;
+  /* Text flips over a short window around the midpoint (0.47 → 0.53)
+     instead of fading in lockstep with the background, so it never sits
+     mid-grey on mid-grey while you scroll. */
+  --tp-text: clamp(0, calc((var(--tp) - 0.47) / 0.06), 1);
+
+  /* ---- semantic tokens ---- */
+  --bg: color-mix(in oklab, var(--bg-light), var(--bg-dark) calc(var(--tp) * 100%));
+  --surface: color-mix(in oklab, var(--surface-light), var(--surface-dark) calc(var(--tp) * 100%));
+  --ink: color-mix(in oklab, var(--ink-light), var(--ink-dark) calc(var(--tp-text) * 100%));
+  /* Muted text is ink faded into the background, so it flips with the ink
+     (≈ Reed in light, ≈ Wet slate in dark) and stays legible mid-fade. */
+  --muted: color-mix(in oklab, var(--ink) 64%, var(--bg));
   --accent: var(--c-mustard);
   --on-accent: var(--c-silt);
   --gold: var(--c-brass);
@@ -41,7 +61,9 @@
   /* derived */
   --line: color-mix(in srgb, var(--ink) 14%, transparent);
   --window: color-mix(in srgb, var(--ink) 8%, var(--bg)); /* arch behind photo */
-  --shadow-ink: color-mix(in srgb, var(--ink) 50%, transparent);
+  /* shadows are always dark (never mixed from --ink, which turns light) */
+  --shadow-ink: rgb(6 16 14 / calc(0.5 + var(--tp) * 0.25));
+  --shadow-soft: rgb(6 16 14 / calc(0.14 + var(--tp) * 0.24));
 
   /* ---- type ---- */
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
@@ -56,17 +78,7 @@
   /* ---- layout ---- */
   --pad-x: clamp(20px, 4vw, 52px);
   --nav-h: 64px;
-}
-
-/* ---- semantic tokens: DARK ---- */
-[data-theme="dark"] {
-  --bg: var(--c-monsoon-night);
-  --surface: var(--c-monsoon-surface);
-  --ink: var(--c-foam);
-  --muted: var(--c-wet-slate);
-  --accent: var(--c-mustard);
-  --on-accent: var(--c-silt);
-  --gold: var(--c-brass);
+  --cord-space: 30px; /* room at the right edge for the pull-cord */
 }
 
 @theme inline {
