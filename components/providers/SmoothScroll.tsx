@@ -24,7 +24,10 @@ function resolveY(target: Target): number | null {
   if (typeof target === "number") return target;
   const el = typeof target === "string" ? document.querySelector<HTMLElement>(target) : target;
   if (!el) return null;
-  const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 0;
+  // Sections that handle the nav themselves (pinned scenes) opt out of the offset.
+  const navH = el.hasAttribute("data-scroll-flush")
+    ? 0
+    : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 0;
   return el.getBoundingClientRect().top + window.scrollY - navH;
 }
 

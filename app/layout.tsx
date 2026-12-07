@@ -10,6 +10,7 @@ import "./globals.css";
 import "@/styles/site.css";
 import "@/styles/doors.css";
 import "@/styles/room.css";
+import "@/styles/story.css";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],

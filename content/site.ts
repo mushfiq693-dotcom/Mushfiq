@@ -91,6 +91,7 @@ export const site = {
   story: {
     eyebrow: "My story",
     heading: "Let's rewind.",
+    dateTba: "Date TBA", // shown when a timeline entry's date is null
   },
 
   cta: {
