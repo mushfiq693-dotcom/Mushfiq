@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScroll";
+import { PageTransitionProvider } from "@/components/providers/PageTransition";
 import { SiteNav } from "@/components/nav/SiteNav";
 import { ThemeController } from "@/components/theme/ThemeController";
 import { PullCord } from "@/components/theme/PullCord";
@@ -8,6 +9,7 @@ import { bootScript } from "@/lib/theme";
 import "./globals.css";
 import "@/styles/site.css";
 import "@/styles/doors.css";
+import "@/styles/room.css";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -37,11 +39,13 @@ export default function RootLayout({
       </head>
       <body className={`${bricolage.variable} ${figtree.variable}`}>
         <SmoothScrollProvider>
-          <ThemeController>
-            <SiteNav />
-            <PullCord />
-            {children}
-          </ThemeController>
+          <PageTransitionProvider>
+            <ThemeController>
+              <SiteNav />
+              <PullCord />
+              {children}
+            </ThemeController>
+          </PageTransitionProvider>
         </SmoothScrollProvider>
       </body>
     </html>

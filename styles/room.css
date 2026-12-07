@@ -1,0 +1,378 @@
+/* ================= Beat 3: the cut + project rooms ================= */
+
+/* the dark between a door and its room */
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--c-void);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- room ---- */
+.room {
+  --stick: calc(var(--nav-h) + 20px);
+  --card-h: min(580px, calc(100svh - var(--stick) - 72px));
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + clamp(40px, 9vh, 96px)) var(--pad-x) 12vh;
+  background: var(--bg);
+  color: var(--ink);
+}
+/* the light you walked into: a soft glow in the door's colour */
+.room::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 80vh;
+  background: radial-gradient(
+    ellipse 60% 70% at 18% 0%,
+    color-mix(in oklab, var(--door) calc(10% + var(--tp) * 14%), transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.room__head {
+  max-width: 1180px;
+  margin: 0 auto clamp(40px, 7vh, 72px);
+}
+/* the door's brass nameplate, carried into the room */
+.room__plate {
+  display: inline-block;
+  margin-bottom: 22px;
+  padding: 6px 14px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #e9cf86, var(--c-brass) 55%, #a8832f);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 4px 10px -4px rgb(0 0 0 / 0.45);
+  color: #2a1f08;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+.room__title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(44px, 7.4vw, 104px);
+  line-height: 0.95;
+  letter-spacing: var(--display-track);
+}
+.room__title:focus { outline: none; }
+.room__sub {
+  max-width: 44ch;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.5;
+}
+
+/* ---- the sticky stack ---- */
+.room__stack {
+  max-width: 1180px;
+  margin: 0 auto;
+  /* run-out space so the last card sticks too before the stack leaves */
+  padding: 0 0 26vh;
+  list-style: none;
+  display: grid;
+  gap: 14vh;
+}
+.room__slot {
+  position: sticky;
+  top: calc(var(--stick) + var(--i) * 14px);
+}
+
+/* ---- card ---- */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  height: var(--card-h);
+  padding: clamp(28px, 4vw, 52px);
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in oklab, var(--door) 22%, transparent), transparent 55%),
+    var(--surface);
+  box-shadow: 0 30px 60px -30px var(--shadow-ink);
+  transform-origin: 50% 0;
+}
+.card__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c-void);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card__text { min-width: 0; }
+.card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.card__label-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--door);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--door) 25%, transparent);
+}
+.card__name {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 0.98;
+  letter-spacing: var(--display-track);
+}
+.card__subtitle {
+  margin-top: 10px;
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 600;
+}
+.card__desc {
+  max-width: 48ch;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card__tags li {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+}
+.card__cta { margin-top: 26px; }
+.card__cta--soon {
+  display: inline-flex;
+  padding: 14px 24px;
+  border: 1px dashed color-mix(in oklab, var(--ink) 35%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+.card__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ---- monitor ---- */
+.monitor {
+  width: min(100%, 560px);
+  margin: 0;
+}
+.monitor__body {
+  padding: 10px 10px 26px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2a3532, #121a18);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 50px -24px rgb(0 0 0 / 0.7);
+}
+.monitor__screen {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #fff;
+}
+.monitor__page {
+  --img-ratio: 1.5; /* replaced with the real ratio once the image loads */
+  /* how far the page can scroll inside a 16:10 screen, as % of its height */
+  --travel: calc((0.625 / var(--img-ratio) - 1) * 100%);
+  animation: monitor-scroll 20s var(--ease-scroll, cubic-bezier(0.65, 0, 0.35, 1)) infinite;
+}
+.monitor__page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.monitor:hover .monitor__page { animation-play-state: paused; }
+@keyframes monitor-scroll {
+  0%, 10% { transform: translateY(0); }
+  45%, 58% { transform: translateY(var(--travel)); }
+  92%, 100% { transform: translateY(0); }
+}
+.monitor__neck {
+  width: 16%;
+  height: 46px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, #1a2321, #34413d 50%, #1a2321);
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+}
+.monitor__foot {
+  width: 34%;
+  height: 9px;
+  margin: 0 auto;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, #3a4743, #151d1b);
+  box-shadow: 0 14px 20px -8px rgb(0 0 0 / 0.6);
+}
+
+/* ---- phones ---- */
+.phones {
+  --phone-w: clamp(120px, 12.5vw, 186px);
+  position: relative;
+  width: 100%;
+  height: calc(var(--phone-w) * 2.16 + 24px);
+  max-height: 100%;
+}
+.phone {
+  --side: calc(var(--n) - 1); /* -1, 0, 1 */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--phone-w);
+  margin: 0;
+  padding: 6px;
+  border-radius: calc(var(--phone-w) * 0.18);
+  background: linear-gradient(160deg, #3a4542, #0f1514);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 26px 40px -18px rgb(0 0 0 / 0.75);
+  transform:
+    translate(calc(-50% + var(--side) * var(--phone-w) * 0.78), -50%)
+    rotate(calc(var(--side) * 7deg))
+    scale(calc(1 - (var(--side) * var(--side)) * 0.12));
+  z-index: calc(2 - var(--side) * var(--side));
+}
+.phones[data-count="1"] .phone,
+.phones[data-count="2"] .phone:first-child { --side: 0; }
+.phones[data-count="2"] .phone:last-child { --side: 1; }
+.phone__screen {
+  overflow: hidden;
+  aspect-ratio: 390 / 844;
+  border-radius: calc(var(--phone-w) * 0.15);
+  background: #f3ece0;
+}
+.phone__screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.phone__island {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 30%;
+  height: 4.5%;
+  max-height: 16px;
+  border-radius: 99px;
+  background: #0b0f0e;
+  transform: translateX(-50%);
+}
+
+/* ---- coming soon: a door left ajar ---- */
+.card--soon {
+  background:
+    radial-gradient(circle at 100% 100%, color-mix(in oklab, var(--door) 16%, transparent), transparent 60%),
+    var(--surface);
+}
+.card--soon .card__name { color: color-mix(in oklab, var(--ink) 88%, var(--door)); }
+.ajar {
+  position: relative;
+  width: clamp(110px, 12vw, 160px);
+  aspect-ratio: 1 / 2.15;
+  border-radius: 999px 999px 0 0;
+  background: color-mix(in oklab, var(--bg), black 38%);
+  perspective: 600px;
+}
+.ajar__light,
+.ajar__leaf {
+  position: absolute;
+  inset: 7px 7px 0;
+  border-radius: 999px 999px 0 0;
+}
+.ajar__light {
+  background: radial-gradient(ellipse 80% 60% at 80% 55%, #fff6df, #ffd48a 45%, #c27526);
+}
+.ajar__leaf {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), transparent 35%, rgb(0 0 0 / 0.3)),
+    repeating-linear-gradient(90deg, transparent 0 calc(16.6% - 1px), rgb(0 0 0 / 0.18) calc(16.6% - 1px) 16.6%),
+    var(--door);
+  transform-origin: 0 50%;
+  transform: rotateY(-22deg);
+  animation: ajar 6s ease-in-out infinite;
+}
+.ajar__spill {
+  position: absolute;
+  top: 100%;
+  left: 40%;
+  width: 90%;
+  height: 40px;
+  background: linear-gradient(180deg, rgb(255 214 140 / 0.35), transparent);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+}
+@keyframes ajar {
+  0%, 100% { transform: rotateY(-22deg); }
+  50% { transform: rotateY(-14deg); }
+}
+
+/* ---- back pill ---- */
+.room__back {
+  position: fixed;
+  z-index: 40;
+  left: var(--pad-x);
+  bottom: 24px;
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -14px var(--shadow-ink);
+  transition: transform 0.25s ease;
+}
+.room__back:hover { transform: translateX(-3px); }
+
+/* ---- small screens and short screens: no sticky stack ---- */
+@media (max-width: 767px), (max-height: 639px) {
+  .room__stack { gap: 24px; padding-bottom: 0; }
+  .room__slot { position: static; }
+  .card { height: auto; }
+}
+@media (max-width: 767px) {
+  .room { padding-bottom: 120px; }
+  .card {
+    grid-template-columns: 1fr;
+    padding: 24px 20px 28px;
+    border-radius: 22px;
+  }
+  .card__visual { order: -1; height: auto; }
+  .phones { --phone-w: 31vw; }
+  .room__back { bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monitor__page,
+  .ajar__leaf { animation: none; }
+}

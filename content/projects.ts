@@ -2,6 +2,9 @@
 //
 // To add a project: append an object to `projects` with the right `door`.
 // Doors with no projects automatically show COMING_SOON_CARDS placeholder cards.
+// Images go in /public/projects/. For `mockup: "monitor"` the screenshot
+// auto-scrolls inside the screen, so a tall full-page capture works best.
+// For `mockup: "phone"`, list each screen (390×844-ish) in `screens`.
 
 import type { DoorId } from "./doors";
 
@@ -21,10 +24,15 @@ export type Project = {
   screenshot: string;
   screenshotAlt: string;
   mockup: MockupType;
+  /** phone mockups: one image per phone (shown fanned out, up to 3) */
+  screens?: { src: string; alt: string }[];
 };
 
 /** Placeholder cards rendered for a door that has no projects yet. */
 export const COMING_SOON_CARDS = 2;
+
+/** Doors that DO have projects get one "more on the way" card at the end. Set false to hide it. */
+export const SHOW_MORE_SOON_CARD = true;
 
 export const projects: Project[] = [
   {
@@ -54,6 +62,11 @@ export const projects: Project[] = [
     screenshotAlt:
       "Three Circle app screens: home with ticket-stub circle cards, a circle's member list, and a profile with a Circle Pass",
     mockup: "phone",
+    screens: [
+      { src: "/projects/circle-home.png", alt: "Circle home screen with ticket-stub cards for DU Squad, Dorm Fam and Study Crew" },
+      { src: "/projects/circle-detail.png", alt: "Circle detail screen for DU Squad with its member list and invite button" },
+      { src: "/projects/circle-profile.png", alt: "Circle profile screen with a Circle Pass and appearance settings" },
+    ],
   },
   // Motion Graphics → TODO (rooms show Coming soon cards)
   // Hackathons → TODO (rooms show Coming soon cards)

@@ -221,6 +221,28 @@
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
+.door__pill-touch { display: none; }
+@media (hover: none) {
+  .door__pill-pointer { display: none; }
+  .door__pill-touch { display: inline; }
+}
+
+/* the doorway darkens as the camera flies through it (Beat 3) */
+.door__dark {
+  position: absolute;
+  inset: var(--frame-pad) var(--frame-pad) 0;
+  border-radius: 999px 999px 0 0;
+  background: var(--c-void);
+  opacity: 0;
+}
+
+/* while GSAP drives the zoom, CSS transitions would fight it */
+.doors[data-entering] .door,
+.doors[data-entering] .door__leaf,
+.doors[data-entering] .door__panel { transition: none; }
+.doors[data-entering] .doors__stage { will-change: transform; }
+.doors[data-entering] { pointer-events: none; }
+
 /* ---- light spill ---- */
 .door__sliver {
   position: absolute;

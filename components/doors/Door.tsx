@@ -1,6 +1,7 @@
 "use client";
 
 import type { Door as DoorData } from "@/content/doors";
+import { site } from "@/content/site";
 
 type Props = {
   door: DoorData;
@@ -10,6 +11,8 @@ type Props = {
   onOpen: () => void;
   onClose: () => void;
   onTap: () => void;
+  /** click / Enter / second tap: walk through the door */
+  onEnter: () => void;
 };
 
 /**
@@ -18,13 +21,16 @@ type Props = {
  *   .door__frame  arched opening; holds the warm room light behind the leaf
  *   .door__leaf   the button; swings -18° on its left hinge when open
  * It opens on mouse hover, keyboard focus, or a tap on touch screens.
+ * Clicking (or Enter) walks through it; on touch the first tap opens it
+ * and the second walks through.
  */
-export function Door({ door, panelSide, open, onOpen, onClose, onTap }: Props) {
+export function Door({ door, panelSide, open, onOpen, onClose, onTap, onEnter }: Props) {
   const panelId = `door-panel-${door.id}`;
 
   return (
     <li
       className="door"
+      data-door={door.id}
       data-open={open}
       data-panel={panelSide}
       style={{ "--door": `var(--door-${door.order})` } as React.CSSProperties}
@@ -37,17 +43,19 @@ export function Door({ door, panelSide, open, onOpen, onClose, onTap }: Props) {
 
         <div className="door__frame">
           <span className="door__room" aria-hidden="true" />
+          {/* the doorway goes dark as the camera flies through it */}
+          <span className="door__dark" aria-hidden="true" />
           <button
             type="button"
             className="door__leaf"
-            aria-label={`${door.roomTitle} door`}
+            aria-label={`Enter ${door.roomTitle}`}
             aria-describedby={panelId}
             onFocus={(e) => e.currentTarget.matches(":focus-visible") && onOpen()}
             onBlur={onClose}
             onClick={() => {
-              // Touch screens can't hover, so a tap toggles the door.
-              // TODO Phase 4: an open door is entered on click → /work/[door].
-              if (window.matchMedia("(hover: none)").matches) onTap();
+              // Touch screens can't hover, so the first tap opens the door.
+              if (!open && window.matchMedia("(hover: none)").matches) onTap();
+              else onEnter();
             }}
           >
             <span className="door__plate">{door.nameplate}</span>
@@ -57,7 +65,8 @@ export function Door({ door, panelSide, open, onOpen, onClose, onTap }: Props) {
               <span className="door__key" />
             </span>
             <span className="door__pill" aria-hidden="true">
-              Click to enter
+              <span className="door__pill-pointer">{site.doorPill.pointer}</span>
+              <span className="door__pill-touch">{site.doorPill.touch}</span>
             </span>
           </button>
           <span className="door__sliver" aria-hidden="true" />

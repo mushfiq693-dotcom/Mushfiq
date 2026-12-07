@@ -1,22 +1,25 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
-import { useScrollTo } from "@/components/providers/SmoothScroll";
+import { usePageTransition } from "@/components/providers/PageTransition";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { DUR, EASE, prefersReducedMotion } from "@/lib/motion";
 import { LocalClock } from "./LocalClock";
 
 type NavItem = (typeof site.nav)[number];
 
-// Door links scroll to the doors section for now; Phase 4 points them at /work/[door].
+// Door links open the matching room; section links go to the home page.
 function hrefFor(item: NavItem): string {
-  if ("door" in item) return "#doors";
-  return `#${item.section}`;
+  if ("door" in item) return `/work/${item.door}`;
+  return item.section === "home" ? "/" : `/#${item.section}`;
 }
 
 export function SiteNav() {
-  const scrollTo = useScrollTo();
+  const pathname = usePathname();
+  const { go: navigate } = usePageTransition();
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const navRef = useRef<HTMLElement>(null);
@@ -44,30 +47,32 @@ export function SiteNav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Same page: smooth scroll. Another page: fade through dark.
+  // Modified clicks (new tab etc.) are left to the browser.
   function go(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
-    if (!href.startsWith("#")) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     setOpen(false);
-    if (href === "#home") scrollTo(0);
-    else scrollTo(href);
+    navigate(href);
   }
 
   const links = site.nav.map((item) => {
     const href = hrefFor(item);
+    const current = href === pathname;
     return (
       <li key={item.label}>
-        <a href={href} onClick={(e) => go(e, href)}>
+        <Link href={href} scroll={false} aria-current={current ? "page" : undefined} onClick={(e) => go(e, href)}>
           {item.label}
-        </a>
+        </Link>
       </li>
     );
   });
 
   return (
     <header ref={navRef} className="nav" data-enter="">
-      <a href="#home" className="nav__logo" onClick={(e) => go(e, "#home")} aria-label={`${site.handle} home`}>
+      <Link href="/" scroll={false} className="nav__logo" onClick={(e) => go(e, "/")} aria-label={`${site.handle} home`}>
         {site.handle}
-      </a>
+      </Link>
 
       <nav aria-label="Main" className="nav__main">
         <ul className="nav__links">{links}</ul>

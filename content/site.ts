@@ -69,6 +69,24 @@ export const site = {
   },
 
   doorsHeading: "Pick a door. Each one opens to something I built.",
+  doorPill: { pointer: "Click to enter", touch: "Tap to enter" },
+
+  // Project rooms (/work/[door])
+  room: {
+    back: "← Back to the doors",
+    visit: "Visit live site ↗",
+    linkSoon: "Link coming soon",
+    comingSoon: {
+      label: "IN THE WORKS",
+      title: "Coming soon",
+      text: "Something new is being built behind this door. Check back soon.",
+    },
+    moreSoon: {
+      label: "NEXT UP",
+      title: "More on the way",
+      text: "The next build for this room is in progress.",
+    },
+  },
 
   story: {
     eyebrow: "My story",

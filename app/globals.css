@@ -25,6 +25,7 @@
   --c-wet-slate: #8ea39b; /* dark muted (now derived: see --muted) */
   --c-mustard: #e3a92c; /* accent */
   --c-brass: #c9a24a; /* nameplates, handles */
+  --c-void: #050c0b; /* the dark between the doors and a room */
 
   /* door colours (theme-independent) */
   --door-1: #c85a7c; /* Web Dev: Lotus */

@@ -76,6 +76,13 @@
 }
 .nav__links a:hover,
 .nav__sheet a:hover { color: var(--ink); }
+.nav__links a[aria-current="page"],
+.nav__sheet a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
 
 .clock {
   display: flex;
