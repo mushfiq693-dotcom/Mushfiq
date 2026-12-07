@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+ * Design tokens: Sample A, "Riverine" (picked in Phase 0).
+ *
+ * 1. Palette primitives (--c-*) never change.
+ * 2. Semantic tokens (--bg, --ink, ...) point at primitives per theme.
+ *    Every component uses ONLY the semantic tokens, so switching
+ *    [data-theme] on <html> (or tweening these vars in Phase 2)
+ *    re-themes the whole site.
+ */
+:root {
+  /* ---- palette primitives ---- */
+  --c-river-mist: #e3eae4; /* light bg */
+  --c-paper: #f8faf6; /* light surface (flip card) */
+  --c-silt: #15241f; /* light ink */
+  --c-reed: #55685f; /* light muted */
+  --c-monsoon-night: #0e1f1d; /* dark bg */
+  --c-monsoon-surface: #172b28; /* dark surface */
+  --c-foam: #e4ede8; /* dark ink */
+  --c-wet-slate: #8ea39b; /* dark muted */
+  --c-mustard: #e3a92c; /* accent */
+  --c-brass: #c9a24a; /* nameplates, handles */
+
+  /* door colours (theme-independent) */
+  --door-1: #c85a7c; /* Web Dev: Lotus */
+  --door-2: #2b8579; /* App Dev: Hyacinth teal */
+  --door-3: #6e2434; /* Motion Graphics: Oxblood */
+  --door-4: #d6c49e; /* Hackathons: Jute */
+
+  /* ---- semantic tokens: LIGHT (default) ---- */
+  --bg: var(--c-river-mist);
+  --surface: var(--c-paper);
+  --ink: var(--c-silt);
+  --muted: var(--c-reed);
+  --accent: var(--c-mustard);
+  --on-accent: var(--c-silt);
+  --gold: var(--c-brass);
+
+  /* derived */
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --window: color-mix(in srgb, var(--ink) 8%, var(--bg)); /* arch behind photo */
+  --shadow-ink: color-mix(in srgb, var(--ink) 50%, transparent);
+
+  /* ---- type ---- */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-track: -0.035em;
+
+  /* ---- shape ---- */
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  /* ---- layout ---- */
+  --pad-x: clamp(20px, 4vw, 52px);
+  --nav-h: 64px;
+}
+
+/* ---- semantic tokens: DARK ---- */
+[data-theme="dark"] {
+  --bg: var(--c-monsoon-night);
+  --surface: var(--c-monsoon-surface);
+  --ink: var(--c-foam);
+  --muted: var(--c-wet-slate);
+  --accent: var(--c-mustard);
+  --on-accent: var(--c-silt);
+  --gold: var(--c-brass);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+html {
+  background: var(--bg);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* .sr-only comes from Tailwind */
+
+
+/*
+ * Load-entrance initial state. The inline script in app/layout.tsx adds
+ * html.js before paint; GSAP then animates [data-enter] elements in and
+ * removes the attribute. If JS never runs, the fallback animation reveals
+ * everything after 3 s so the page is never stuck invisible.
+ */
+html.js [data-enter] {
+  opacity: 0;
+  animation: enter-fallback 0s 3s forwards;
+}
+html.js [data-enter="line"] {
+  opacity: 1;
+  transform: translateY(110%);
+}
+@keyframes enter-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-enter="line"] {
+    transform: none;
+  }
+}

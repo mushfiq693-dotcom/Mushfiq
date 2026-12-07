@@ -1,0 +1,101 @@
+// All site-wide copy. Source of truth: docs/CONTENT.md.
+// A value of `null` means TODO in CONTENT.md: components must render a
+// tasteful placeholder (disabled link, "Coming soon"), never broken UI.
+
+export type SocialLink = {
+  label: string;
+  href: string | null; // null = TODO
+};
+
+export const site = {
+  fullName: "Kazi Mushfiqur Rahman",
+  heroName: "Mushfiq",
+  handle: "toji.",
+  eyebrow: "CSE Undergrad @ GSTU",
+  location: {
+    city: "Gopalganj",
+    country: "Bangladesh",
+    short: "Gopalganj, BD",
+    timeZone: "Asia/Dhaka",
+  },
+  email: "mushfiq693@gmail.com",
+  cvHref: null as string | null, // TODO: public/cv.pdf
+
+  socials: [
+    { label: "GitHub", href: null },
+    { label: "LinkedIn", href: null },
+    { label: "YouTube", href: null },
+    { label: "Facebook", href: null },
+    { label: "Instagram", href: null },
+    { label: "Codeforces", href: null },
+  ] satisfies SocialLink[],
+
+  // Flip-card roles, in this order.
+  roles: [
+    "CSE Undergrad",
+    "Full Stack Developer",
+    "Product Builder",
+    "Hackathon Enthusiast",
+    "Content Creator",
+  ],
+
+  statusStrip: [
+    "AVAILABLE FOR INTERNSHIPS",
+    "BASED IN BANGLADESH · REMOTE-FRIENDLY",
+    "SCROLL TO EXPLORE ↓",
+  ],
+
+  // Nav links. `door` links open the matching project room;
+  // `section` links scroll to an id on the home page.
+  nav: [
+    { label: "Home", section: "home" },
+    { label: "Web Dev", door: "web-dev" },
+    { label: "App Dev", door: "app-dev" },
+    { label: "Motion Graphics", door: "motion" },
+    { label: "Hackathons", door: "hackathons" },
+    { label: "My Story", section: "story" },
+    { label: "Contact", section: "contact" },
+  ] as const,
+
+  hero: {
+    greeting: "Hi, I'm Mushfiq.",
+    lead: "I am a",
+    primaryCta: "Start a project →",
+    secondaryCta: "See my work",
+    abilitySticker: "My ability card →",
+    photoAlt:
+      "Black and white portrait of Mushfiq in a dark shirt, looking to the side",
+    photoColorAlt: "Colour portrait of Mushfiq in a navy shirt, looking to the side",
+  },
+
+  doorsHeading: "Pick a door. Each one opens to something I built.",
+
+  story: {
+    eyebrow: "My story",
+    heading: "Let's rewind.",
+  },
+
+  cta: {
+    eyebrow: "Open to internships & freelance",
+    headingLine1: "Got an idea?",
+    headingLine2: "Let's ship it together.",
+    paragraph:
+      "I'm a CSE student who builds full-stack products end to end, from database to deployed site. Tell me what you're building, and I'll get back to you within a day.",
+    primary: "Start a project →",
+    primaryHref: "mailto:mushfiq693@gmail.com",
+    secondary: "See my work",
+  },
+
+  abilityCard: {
+    class: "Full-Stack Builder",
+    level: "2nd-year CSE",
+    languages: ["C++", "Java", "TypeScript"],
+    stack: ["Next.js", "Tailwind", "Supabase", "Framer Motion"],
+    sideQuests: ["Competitive programming", "Cybersecurity"],
+    specialMove: "Turns a prompt into a shipped product",
+  },
+
+  footer: "© 2026 Toji · Built with Next.js · Deployed on Vercel",
+} as const;
+
+export type Site = typeof site;
