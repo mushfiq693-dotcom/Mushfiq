@@ -1,14 +1,13 @@
 import { Hero } from "@/components/hero/Hero";
+import { DoorsSection } from "@/components/doors/DoorsSection";
 
 export default function Home() {
   return (
     <main>
       <Hero />
+      <DoorsSection />
 
       {/* Anchors for the nav. Each is replaced by its real section in a later phase. */}
-      <section id="doors" className="pending" aria-label="Doors">
-        <p>The doors arrive in Phase 3.</p>
-      </section>
       <section id="story" className="pending" aria-label="My story">
         <p>My story arrives in Phase 5.</p>
       </section>

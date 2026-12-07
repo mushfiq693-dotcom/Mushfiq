@@ -1,0 +1,81 @@
+"use client";
+
+import type { Door as DoorData } from "@/content/doors";
+
+type Props = {
+  door: DoorData;
+  /** which side of the door the services panel appears on (desktop) */
+  panelSide: "left" | "right";
+  open: boolean;
+  onOpen: () => void;
+  onClose: () => void;
+  onTap: () => void;
+};
+
+/**
+ * One door. Layers, outermost first:
+ *   .door__rise   scroll-entrance transform (GSAP, in DoorsSection)
+ *   .door__frame  arched opening; holds the warm room light behind the leaf
+ *   .door__leaf   the button; swings -18° on its left hinge when open
+ * It opens on mouse hover, keyboard focus, or a tap on touch screens.
+ */
+export function Door({ door, panelSide, open, onOpen, onClose, onTap }: Props) {
+  const panelId = `door-panel-${door.id}`;
+
+  return (
+    <li
+      className="door"
+      data-open={open}
+      data-panel={panelSide}
+      style={{ "--door": `var(--door-${door.order})` } as React.CSSProperties}
+      onPointerEnter={(e) => e.pointerType === "mouse" && onOpen()}
+      onPointerLeave={(e) => e.pointerType === "mouse" && onClose()}
+    >
+      <div className="door__rise">
+        <span className="door__spot" aria-hidden="true" />
+        <span className="door__lamp" aria-hidden="true" />
+
+        <div className="door__frame">
+          <span className="door__room" aria-hidden="true" />
+          <button
+            type="button"
+            className="door__leaf"
+            aria-label={`${door.roomTitle} door`}
+            aria-describedby={panelId}
+            onFocus={(e) => e.currentTarget.matches(":focus-visible") && onOpen()}
+            onBlur={onClose}
+            onClick={() => {
+              // Touch screens can't hover, so a tap toggles the door.
+              // TODO Phase 4: an open door is entered on click → /work/[door].
+              if (window.matchMedia("(hover: none)").matches) onTap();
+            }}
+          >
+            <span className="door__plate">{door.nameplate}</span>
+            <span className="door__handle" aria-hidden="true">
+              <span className="door__lever" />
+              <span className="door__rose" />
+              <span className="door__key" />
+            </span>
+            <span className="door__pill" aria-hidden="true">
+              Click to enter
+            </span>
+          </button>
+          <span className="door__sliver" aria-hidden="true" />
+        </div>
+
+        <span className="door__spill" aria-hidden="true" />
+        <span className="door__pool" aria-hidden="true" />
+      </div>
+
+      <div className="door__panel" id={panelId}>
+        <p className="door__panel-title">{door.roomTitle}</p>
+        <p className="door__panel-sub">{door.roomSubtitle}</p>
+        <ul className="door__services">
+          {door.services.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}

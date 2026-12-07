@@ -7,6 +7,7 @@ import { PullCord } from "@/components/theme/PullCord";
 import { bootScript } from "@/lib/theme";
 import "./globals.css";
 import "@/styles/site.css";
+import "@/styles/doors.css";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
