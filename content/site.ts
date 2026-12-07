@@ -103,6 +103,7 @@ export const site = {
     primary: "Start a project →",
     primaryHref: "mailto:mushfiq693@gmail.com",
     secondary: "See my work",
+    photoAlt: "Colour portrait of Mushfiq in a navy shirt, standing in a warmly lit doorway",
   },
 
   abilityCard: {
@@ -113,8 +114,27 @@ export const site = {
     sideQuests: ["Competitive programming", "Cybersecurity"],
     specialMove: "Turns a prompt into a shipped product",
   },
+  // Labels around the ability card's data (the hero sticker opens it).
+  abilityCardUi: {
+    title: "Ability card",
+    close: "Close",
+    classLabel: "Class",
+    levelLabel: "Level",
+    languagesLabel: "Main languages",
+    stackLabel: "Stack",
+    sideQuestsLabel: "Side quests",
+    specialMoveLabel: "Special move",
+    photoAlt: "Colour portrait of Mushfiq",
+  },
 
   footer: "© 2026 Toji · Built with Next.js · Deployed on Vercel",
+  footerUi: {
+    socialsLabel: "Elsewhere",
+    emailLabel: "Email",
+    copy: "Copy",
+    copied: "Copied",
+    linkSoon: "link coming soon", // read by screen readers on disabled social links
+  },
 } as const;
 
 export type Site = typeof site;

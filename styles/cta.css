@@ -1,0 +1,402 @@
+/* ================= Beat 5: CTA, footer, ability card ================= */
+
+/* modal open: freeze the page (Lenis is stopped too) */
+html.scroll-locked { overflow: hidden; }
+
+/* ---- CTA ---- */
+.cta {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(96px, 16vh, 180px) var(--pad-x) 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+.cta__text-col { padding-bottom: clamp(56px, 10vh, 120px); }
+.cta__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+/* "available" dot: the hyacinth-teal door colour, with a slow pulse */
+.cta__live {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--door-2);
+}
+.cta__live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--door-2);
+  animation: cta-pulse 2.4s ease-out infinite;
+}
+@keyframes cta-pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+.cta__heading {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(44px, 7.2vw, 112px);
+  line-height: 0.98;
+  letter-spacing: var(--display-track);
+}
+.cta__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em; /* keep descenders inside the mask */
+}
+.cta__line-inner { display: inline-block; }
+.cta__line--muted { color: var(--muted); }
+.cta__text {
+  max-width: 50ch;
+  margin-top: clamp(20px, 3vh, 32px);
+  color: var(--muted);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+}
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 32px;
+}
+
+/* the doorway */
+.cta__visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 340px);
+}
+.cta__door {
+  --frame-pad: 10px;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  aspect-ratio: 1 / 1.75;
+  border-radius: 999px 999px 0 0;
+  border: var(--frame-pad) solid color-mix(in oklab, var(--bg), black 38%);
+  border-bottom: 0;
+  box-shadow: 0 0 60px -10px rgb(255 214 140 / calc(0.1 + var(--tp) * 0.25));
+}
+.cta__light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 70% at 50% 40%, #fff6df, #ffd48a 50%, #c27526 100%);
+}
+.cta__img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+}
+/* lights off until the section scrolls in (GSAP fades this out) */
+.cta__dark {
+  position: absolute;
+  inset: 0;
+  background: var(--c-void);
+}
+.cta__spill {
+  position: absolute;
+  top: 100%;
+  left: -20%;
+  right: -20%;
+  height: 80px;
+  background: radial-gradient(ellipse 50% 100% at 50% 0%, rgb(255 214 140 / calc(0.12 + var(--tp) * 0.16)), transparent 70%);
+  pointer-events: none;
+}
+/* no JS: show the lit doorway */
+html:not(.js) .cta__dark { opacity: 0; }
+
+/* ---- footer ---- */
+.footer {
+  position: relative;
+  padding: 28px var(--pad-x) 32px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 14px;
+}
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 40px;
+}
+.footer__logo {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.footer__socials ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer__socials a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.footer__socials a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.footer__soon {
+  color: color-mix(in oklab, var(--muted) 70%, transparent);
+  cursor: not-allowed;
+}
+.footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.footer__email a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.footer__copy {
+  min-width: 64px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.footer__copy:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+.footer__copy[data-copied="true"] {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.footer__credit {
+  margin-top: 20px;
+  font-size: 12.5px;
+}
+
+/* ---- ability card (modal) ---- */
+.ability {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px 16px;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgb(4 10 9 / 0.74);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--c-foam);
+}
+.ability[open] { display: grid; }
+.ability::backdrop { background: transparent; }
+
+.ability__stage {
+  position: relative;
+  margin: auto; /* centred, but scrollable from the top when taller than the screen */
+  perspective: 1200px;
+}
+.ability__card {
+  --sheen-x: 30%;
+  --sheen-y: 20%;
+  position: relative;
+  overflow: hidden;
+  width: min(380px, calc(100vw - 32px));
+  padding: 18px 18px 20px;
+  border-radius: 22px;
+  /* brass edge, then the card face */
+  border: 2px solid transparent;
+  background:
+    linear-gradient(170deg, var(--c-monsoon-surface), var(--c-monsoon-night)) padding-box,
+    linear-gradient(150deg, #f0d891, var(--c-brass) 30%, #7d5f22 60%, #e8c978) border-box;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8);
+  transform-style: preserve-3d;
+}
+/* light catching the card as it tilts */
+.ability__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(circle at var(--sheen-x) var(--sheen-y), rgb(255 246 223 / 0.14), transparent 45%);
+  pointer-events: none;
+}
+.ability__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.ability__kind { color: var(--c-brass); }
+.ability__level {
+  padding: 3px 9px;
+  border: 1px solid rgb(201 162 74 / 0.5);
+  border-radius: var(--radius-pill);
+  color: var(--c-foam);
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+.ability__portrait {
+  position: relative;
+  overflow: hidden;
+  height: clamp(150px, 26svh, 230px);
+  margin-top: 14px;
+  border-radius: 999px 999px 10px 10px;
+}
+.ability__light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 50% 35%, #fff6df, #ffd48a 50%, #c27526 100%);
+}
+/* crop from the bottom (legs), never the head */
+.ability__portrait img {
+  position: absolute;
+  left: 50%;
+  top: 7%;
+  width: auto;
+  height: 150%;
+  max-width: none;
+  transform: translateX(-50%);
+}
+.ability__plate {
+  margin-top: -18px;
+  position: relative;
+  z-index: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #e9cf86, var(--c-brass) 55%, #a8832f);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 8px 16px -8px rgb(0 0 0 / 0.6);
+  color: #2a1f08;
+  text-align: center;
+}
+.ability__name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.ability__class {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ability__stats {
+  display: grid;
+  gap: 12px;
+  margin: 16px 2px 0;
+}
+.ability__stats dt {
+  color: rgb(228 237 232 / 0.6);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ability__stats dd {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+.ability__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ability__chips li {
+  padding: 3px 10px;
+  border: 1px solid rgb(228 237 232 / 0.18);
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+}
+.ability__move {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgb(227 169 44 / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(227 169 44 / 0.35);
+}
+.ability__move-label {
+  color: var(--c-mustard);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ability__move-text {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ability__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c-paper);
+  color: var(--c-silt);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -6px rgb(0 0 0 / 0.6);
+  transition: transform 0.2s ease;
+}
+.ability__close:hover { transform: rotate(90deg); }
+
+/* ---- small screens ---- */
+@media (max-width: 860px) {
+  .cta { grid-template-columns: 1fr; align-items: start; gap: 8px; }
+  .cta__text-col { padding-bottom: 32px; }
+  .cta__visual { width: min(62vw, 280px); }
+  .footer__email { margin-left: 0; }
+}
+@media (max-width: 480px) {
+  .ability__close { top: -10px; right: -6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta__live::after { animation: none; }
+  .ability__close { transition: none; }
+}

@@ -11,14 +11,18 @@ type ScrollCtx = {
   scrollTo: (target: Target) => void;
   /** instant jump, e.g. on arrival after a page transition */
   jumpTo: (target: Target) => void;
+  /** freeze page scrolling (e.g. while a modal is open) */
+  lockScroll: (locked: boolean) => void;
 };
 
-const ScrollContext = createContext<ScrollCtx>({ scrollTo: () => {}, jumpTo: () => {} });
+const ScrollContext = createContext<ScrollCtx>({ scrollTo: () => {}, jumpTo: () => {}, lockScroll: () => {} });
 
 /** Smooth-scroll to a section id ("#doors"), element or y. */
 export const useScrollTo = () => useContext(ScrollContext).scrollTo;
 /** Jump instantly to a section id, element or y. */
 export const useJumpTo = () => useContext(ScrollContext).jumpTo;
+/** Freeze / unfreeze page scrolling. */
+export const useLockScroll = () => useContext(ScrollContext).lockScroll;
 
 function resolveY(target: Target): number | null {
   if (typeof target === "number") return target;
@@ -79,6 +83,12 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     ScrollTrigger.update();
   }, []);
 
-  const value = useMemo(() => ({ scrollTo, jumpTo }), [scrollTo, jumpTo]);
+  const lockScroll = useCallback((locked: boolean) => {
+    document.documentElement.classList.toggle("scroll-locked", locked);
+    if (locked) lenisRef.current?.stop();
+    else lenisRef.current?.start();
+  }, []);
+
+  const value = useMemo(() => ({ scrollTo, jumpTo, lockScroll }), [scrollTo, jumpTo, lockScroll]);
   return <ScrollContext.Provider value={value}>{children}</ScrollContext.Provider>;
 }

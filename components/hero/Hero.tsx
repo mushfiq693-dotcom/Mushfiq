@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { site } from "@/content/site";
 import { useScrollTo } from "@/components/providers/SmoothScroll";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { DUR, EASE, STAGGER, prefersReducedMotion } from "@/lib/motion";
+import { AbilityCard } from "@/components/ability/AbilityCard";
 import { FlipCard } from "./FlipCard";
 import { StatusStrip } from "./StatusStrip";
 
@@ -17,6 +18,7 @@ export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
   const scrollTo = useScrollTo();
+  const [cardOpen, setCardOpen] = useState(false);
 
   useGSAP(
     () => {
@@ -123,8 +125,13 @@ export function Hero() {
                 sizes="(max-width: 820px) 80vw, 40vw"
               />
             </div>
-            {/* Opens the ability-card modal in Phase 6. */}
-            <button type="button" className="sticker" data-enter="sticker" aria-haspopup="dialog">
+            <button
+              type="button"
+              className="sticker"
+              data-enter="sticker"
+              aria-haspopup="dialog"
+              onClick={() => setCardOpen(true)}
+            >
               {site.hero.abilitySticker}
             </button>
           </div>
@@ -132,6 +139,7 @@ export function Hero() {
       </div>
 
       <StatusStrip />
+      <AbilityCard open={cardOpen} onClose={() => setCardOpen(false)} />
     </section>
   );
 }
