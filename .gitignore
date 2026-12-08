@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# inspiration video, frames and screenshots: local reference only, never published
+/reference/
