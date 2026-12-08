@@ -282,16 +282,20 @@
   z-index: 1;
   display: block;
   width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
   text-align: left;
-  cursor: pointer;
   perspective: 1400px;
   perspective-origin: 50% 0;
   border-radius: var(--radius-card);
+}
+.flip__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: transparent;
+  cursor: pointer;
 }
 
 .flip__sheet,
@@ -357,9 +361,8 @@
   font-weight: var(--display-weight);
   letter-spacing: -0.02em;
   line-height: 1.05;
-  visibility: hidden;
 }
-.flip__role[data-active="true"] { visibility: visible; }
+.flip__role--sizer { visibility: hidden; }
 .flip__count {
   flex: none;
   color: var(--muted);
@@ -493,4 +496,45 @@
 @media (max-width: 520px) {
   .flip__face { padding: 32px 20px 22px; gap: 16px; }
   .hero__actions { margin-top: 36px; }
+}
+
+/* ================= hero entrance =================
+ * Pure CSS, so it starts at first paint rather than after hydration (the
+ * hero text and photo are the page's LCP elements). Same choreography the
+ * GSAP timeline had: eyebrow → headline lines → photo → card → buttons →
+ * strip → sticker.
+ */
+.hero__eyebrow { animation: hero-rise 0.6s var(--ease-out) 0.15s both; --from-y: 16px; }
+.line__inner { animation: hero-line 1s var(--ease-out) both; }
+.line:nth-of-type(1) .line__inner { animation-delay: 0.25s; }
+.line:nth-of-type(2) .line__inner { animation-delay: 0.35s; }
+.hero__photo { animation: hero-rise 1.2s var(--ease-out) 0.35s both; --from-y: 20px; }
+.hero__card { animation: hero-rise 0.9s var(--ease-out) 0.6s both; --from-y: -56px; }
+.hero__actions { animation: hero-rise 0.6s var(--ease-out) 0.85s both; --from-y: 18px; }
+.strip { animation: fade-in 0.6s ease 1.05s both; }
+.sticker { animation: hero-sticker 0.6s cubic-bezier(0.34, 1.8, 0.64, 1) 1.25s both; }
+
+:root { --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1); /* ≈ power3.out */ }
+/* 0.001, not 0: invisible, but Chrome skips elements at exactly opacity 0
+   when measuring Largest Contentful Paint, so the photo and the role card
+   would only count once they were fully faded in. */
+@keyframes hero-rise {
+  from { opacity: 0.001; transform: translateY(var(--from-y, 16px)); }
+}
+@keyframes hero-line {
+  from { transform: translateY(110%); }
+}
+@keyframes hero-sticker {
+  from { opacity: 0; transform: scale(0.8) rotate(-16deg); }
+}
+@keyframes fade-in { from { opacity: 0.001; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .line__inner,
+  .hero__photo,
+  .hero__card,
+  .hero__actions,
+  .strip,
+  .sticker { animation: fade-in 0.3s ease both; }
 }

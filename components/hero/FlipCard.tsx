@@ -24,12 +24,17 @@ function Rings() {
 function Face({ roles, index }: { roles: readonly string[]; index: number }) {
   return (
     <>
+      {/* One visible element whose text changes, over hidden copies of every
+          role that size the card to the longest one. (A separate visible
+          element per role would count as a new, larger "first paint" each
+          time a longer role flips in, which pushes LCP seconds late.) */}
       <span className="flip__roles">
-        {roles.map((r, i) => (
-          <span key={r} className="flip__role" data-active={i === index}>
+        {roles.map((r) => (
+          <span key={r} className="flip__role flip__role--sizer">
             {r}
           </span>
         ))}
+        <span className="flip__role flip__role--current">{roles[index]}</span>
       </span>
       <span className="flip__count">
         {pad(index + 1)} / {pad(roles.length)}
@@ -140,16 +145,7 @@ export function FlipCard({ roles }: Props) {
       {/* Animated card */}
       <div className="flip__anim">
         <Rings />
-        <button
-          type="button"
-          className="flip__stack"
-          aria-label="Show next role"
-          onClick={flip}
-          onMouseEnter={onEnter}
-          onMouseLeave={onLeave}
-          onFocus={onFocus}
-          onBlur={onBlur}
-        >
+        <div className="flip__stack" onMouseEnter={onEnter} onMouseLeave={onLeave}>
           <span className="flip__edge flip__edge--2" aria-hidden="true" />
           <span className="flip__edge flip__edge--1" aria-hidden="true" />
           <span className="flip__sheet flip__sheet--under" aria-hidden="true">
@@ -164,7 +160,17 @@ export function FlipCard({ roles }: Props) {
             </span>
             <span className="flip__back" />
           </span>
-        </button>
+          {/* A clear hit area over the card. The card faces stay outside the
+              button, so its accessible name matches what it contains (WCAG 2.5.3). */}
+          <button
+            type="button"
+            className="flip__hit"
+            aria-label="Show next role"
+            onClick={flip}
+            onFocus={onFocus}
+            onBlur={onBlur}
+          />
+        </div>
       </div>
 
       {/* Reduced motion: every role at once */}

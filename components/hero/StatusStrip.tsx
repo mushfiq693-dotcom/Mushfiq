@@ -8,7 +8,7 @@ export function StatusStrip() {
   const [available, based, scroll] = site.statusStrip;
 
   return (
-    <div className="strip" data-enter="strip">
+    <div className="strip">
       <span>
         <span className="dot dot--live" aria-hidden="true" />
         {available}

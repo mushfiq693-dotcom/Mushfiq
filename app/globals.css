@@ -127,27 +127,15 @@ body {
 
 
 /*
- * Load-entrance initial state. The inline script in app/layout.tsx adds
- * html.js before paint; GSAP then animates [data-enter] elements in and
- * removes the attribute. If JS never runs, the fallback animation reveals
- * everything after 3 s so the page is never stuck invisible.
+ * Load-entrance initial state for elements GSAP fades in (the nav). The
+ * inline script in app/layout.tsx adds html.js before paint; GSAP animates
+ * [data-enter] in and removes the attribute. If JS never runs, the fallback
+ * reveals it after 3 s. (The hero entrance is pure CSS, see site.css.)
  */
 html.js [data-enter] {
   opacity: 0;
   animation: enter-fallback 0s 3s forwards;
 }
-html.js [data-enter="line"] {
-  opacity: 1;
-  transform: translateY(110%);
-}
 @keyframes enter-fallback {
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html.js [data-enter="line"] {
-    transform: none;
-  }
+  to { opacity: 1; }
 }

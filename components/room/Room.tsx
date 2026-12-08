@@ -6,7 +6,7 @@ import { COMING_SOON_CARDS, SHOW_MORE_SOON_CARD, type Project } from "@/content/
 import { site } from "@/content/site";
 import { usePageTransition } from "@/components/providers/PageTransition";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { DUR, EASE, STAGGER, prefersReducedMotion } from "@/lib/motion";
+import { prefersReducedMotion } from "@/lib/motion";
 import { ProjectCard } from "./ProjectCard";
 import { SoonCard } from "./SoonCard";
 
@@ -36,27 +36,15 @@ export function Room({ door, projects }: { door: Door; projects: Project[] }) {
   useGSAP(
     () => {
       const q = gsap.utils.selector(rootRef);
-      const reduced = prefersReducedMotion();
 
-      // ---- arrival ----
       // Move focus into the new page so screen readers announce the room.
+      // (The arrival animation itself is CSS, see room.css: the first card is
+      // the LCP element and must not wait for JavaScript.)
       q(".room__title")[0]?.focus({ preventScroll: true });
 
-      // select by class, not [data-enter]: StrictMode runs this twice in dev
-      const enter = q(".room__plate, .room__title, .room__sub, .room__slot:first-child");
-      enter.forEach((el) => el.removeAttribute("data-enter"));
-      if (reduced) {
-        gsap.fromTo(enter, { opacity: 0 }, { opacity: 1, duration: DUR.reducedFade, stagger: 0.04 });
-      } else {
-        gsap.fromTo(
-          enter,
-          { opacity: 0, y: 36 },
-          { opacity: 1, y: 0, duration: DUR.scene, ease: EASE.out, stagger: STAGGER, delay: 0.15 },
-        );
-      }
+      if (prefersReducedMotion()) return;
 
       // ---- sticky stacking: each arriving card presses the previous one back ----
-      if (reduced) return;
       const mm = gsap.matchMedia();
       mm.add("(min-width: 768px) and (min-height: 640px)", () => {
         const cards = q(".room__slot");
@@ -89,13 +77,13 @@ export function Room({ door, projects }: { door: Door; projects: Project[] }) {
       style={{ "--door": `var(--door-${door.order})` } as React.CSSProperties}
     >
       <header className="room__head">
-        <p className="room__plate" data-enter="">
+        <p className="room__plate">
           {door.nameplate}
         </p>
-        <h1 className="room__title" data-enter="" tabIndex={-1}>
+        <h1 className="room__title" tabIndex={-1}>
           {door.roomTitle}
         </h1>
-        <p className="room__sub" data-enter="">
+        <p className="room__sub">
           {door.roomSubtitle}
         </p>
       </header>
@@ -106,7 +94,6 @@ export function Room({ door, projects }: { door: Door; projects: Project[] }) {
             key={slot.kind === "project" ? slot.project.name : `soon-${i}`}
             className="room__slot"
             style={{ "--i": i } as React.CSSProperties}
-            {...(i === 0 ? { "data-enter": "" } : {})}
           >
             {slot.kind === "project" ? (
               <ProjectCard project={slot.project} priority={i === 0} />

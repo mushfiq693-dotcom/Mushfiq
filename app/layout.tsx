@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScroll";
 import { PageTransitionProvider } from "@/components/providers/PageTransition";
@@ -6,6 +6,7 @@ import { SiteNav } from "@/components/nav/SiteNav";
 import { ThemeController } from "@/components/theme/ThemeController";
 import { PullCord } from "@/components/theme/PullCord";
 import { bootScript } from "@/lib/theme";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 import "@/styles/site.css";
 import "@/styles/doors.css";
@@ -24,9 +25,42 @@ const figtree = Figtree({
   display: "swap",
 });
 
+const description =
+  "Kazi Mushfiqur Rahman (Toji): CSE undergrad at GSTU who builds full-stack products end to end, from database to deployed site.";
+
 export const metadata: Metadata = {
-  title: "Toji · Kazi Mushfiqur Rahman",
-  description: "CSE undergrad at GSTU who builds full-stack products end to end.",
+  metadataBase: siteUrl,
+  title: {
+    default: "Toji · Kazi Mushfiqur Rahman",
+    template: "%s · Toji",
+  },
+  description,
+  applicationName: "Toji",
+  authors: [{ name: "Kazi Mushfiqur Rahman" }],
+  creator: "Kazi Mushfiqur Rahman",
+  keywords: ["Kazi Mushfiqur Rahman", "Toji", "Mushfiq", "portfolio", "full-stack developer", "Next.js", "GSTU", "CSE", "Bangladesh"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Toji",
+    title: "Toji · Kazi Mushfiqur Rahman",
+    description,
+    url: "/",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Toji · Kazi Mushfiqur Rahman",
+    description,
+  },
+  // icons, apple-icon and the OG / Twitter images come from files in app/
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e3eae4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1f1d" },
+  ],
 };
 
 export default function RootLayout({

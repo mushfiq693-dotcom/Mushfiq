@@ -16,9 +16,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const door = getDoor((await params).door);
   if (!door) return {};
+  const title = door.roomTitle; // → "Web Development · Toji" via the layout's template
+  const description = `${door.roomSubtitle} Projects by Kazi Mushfiqur Rahman (Toji).`;
   return {
-    title: `${door.roomTitle} · Toji`,
-    description: door.roomSubtitle,
+    title,
+    description,
+    alternates: { canonical: `/work/${door.id}` },
+    openGraph: { title: `${title} · Toji`, description, url: `/work/${door.id}` },
+    twitter: { title: `${title} · Toji`, description },
   };
 }
 

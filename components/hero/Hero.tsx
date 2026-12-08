@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { site } from "@/content/site";
 import { useScrollTo } from "@/components/providers/SmoothScroll";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { DUR, EASE, STAGGER, prefersReducedMotion } from "@/lib/motion";
+import { prefersReducedMotion } from "@/lib/motion";
 import { AbilityCard } from "@/components/ability/AbilityCard";
 import { FlipCard } from "./FlipCard";
 import { StatusStrip } from "./StatusStrip";
@@ -24,40 +24,10 @@ export function Hero() {
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const q = gsap.utils.selector(root);
-      const all = q("[data-enter]");
-
-      // Take over from the CSS initial state (see globals.css), then animate in.
-      const release = () => all.forEach((el) => el.removeAttribute("data-enter"));
-
-      if (prefersReducedMotion()) {
-        gsap.set(all, { opacity: 0, y: 0, yPercent: 0 });
-        release();
-        gsap.to(all, { opacity: 1, duration: DUR.reducedFade, stagger: 0.04 });
-        return; // no parallax
-      }
-
-      const lines = q('[data-enter="line"]');
-      // y: 0 matters: GSAP would otherwise read the CSS translateY(110%) start
-      // state as a pixel offset and keep it after the reveal.
-      gsap.set(lines, { y: 0, yPercent: 110 });
-      gsap.set(q('[data-enter]:not([data-enter="line"])'), { opacity: 0 });
-      release();
-
-      gsap
-        .timeline({ defaults: { ease: EASE.out }, delay: 0.15 })
-        .fromTo(q(".hero__eyebrow"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: DUR.ui }, 0)
-        .to(lines, { yPercent: 0, duration: DUR.scene, stagger: STAGGER }, 0.1)
-        .fromTo(q(".hero__card"), { opacity: 0, y: -56 }, { opacity: 1, y: 0, duration: 0.9 }, 0.45)
-        .fromTo(q(".hero__actions"), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: DUR.ui }, 0.7)
-        .fromTo(q(".hero__photo"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2 }, 0.2)
-        .fromTo(
-          q(".sticker"),
-          { opacity: 0, scale: 0.8, rotate: -16 },
-          { opacity: 1, scale: 1, rotate: -6, duration: DUR.ui, ease: "back.out(2)" },
-          1.1,
-        )
-        .fromTo(q(".strip"), { opacity: 0 }, { opacity: 1, duration: DUR.ui }, 0.9);
+      // The entrance (eyebrow, headline lines, card, buttons, photo, sticker,
+      // strip) is pure CSS in site.css, so it starts at first paint instead of
+      // waiting for JavaScript: the hero text and photo are the LCP elements.
+      if (prefersReducedMotion()) return; // no parallax
 
       // Photo parallax: drifts down as the hero scrolls away, so it rises slower than the text.
       gsap.to(parallaxRef.current, {
@@ -78,30 +48,30 @@ export function Hero() {
     <section id="home" ref={rootRef} className="hero" aria-labelledby="hero-title">
       <div className="hero__grid">
         <div className="hero__text">
-          <p className="hero__eyebrow" data-enter="fade">
+          <p className="hero__eyebrow">
             <span className="dot" aria-hidden="true" />
             {site.eyebrow}
           </p>
 
           <h1 id="hero-title" className="hero__title">
             <span className="line">
-              <span className="line__inner" data-enter="line">
+              <span className="line__inner">
                 {site.hero.greeting}
               </span>
             </span>{" "}
             <span className="line hero__lead">
-              <span className="line__inner" data-enter="line">
+              <span className="line__inner">
                 {site.hero.lead}
               </span>
             </span>
             <span className="sr-only"> {rolesSentence(site.roles)}</span>
           </h1>
 
-          <div className="hero__card" data-enter="card">
+          <div className="hero__card">
             <FlipCard roles={site.roles} />
           </div>
 
-          <div className="hero__actions" data-enter="actions">
+          <div className="hero__actions">
             <a href="#contact" className="btn" onClick={(e) => go(e, "#contact")}>
               {site.hero.primaryCta}
             </a>
@@ -113,7 +83,9 @@ export function Hero() {
 
         <div className="hero__visual">
           <div className="hero__parallax" ref={parallaxRef}>
-            <div className="hero__photo" data-enter="photo">
+            {/* CSS entrance (site.css), not GSAP: the photo is the LCP element,
+                so it must not wait for JavaScript to show up. */}
+            <div className="hero__photo">
               <span className="hero__window" aria-hidden="true" />
               <Image
                 className="hero__img"
@@ -122,13 +94,13 @@ export function Hero() {
                 width={712}
                 height={1012}
                 priority
-                sizes="(max-width: 820px) 80vw, 40vw"
+                sizes="(max-width: 820px) 70vw, 36vw"
               />
             </div>
             <button
               type="button"
               className="sticker"
-              data-enter="sticker"
+             
               aria-haspopup="dialog"
               onClick={() => setCardOpen(true)}
             >

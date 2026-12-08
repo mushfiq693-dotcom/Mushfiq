@@ -251,12 +251,7 @@
     gap: 12px;
     padding-top: calc(var(--nav-h) + 16px);
   }
-  .story[data-mode="pin"] /* plain list: the heading stays in view beside the entries */
-.story__intro {
-  align-self: start;
-  position: sticky;
-  top: calc(var(--nav-h) + 40px);
-}
+  .story[data-mode="pin"] .story__intro { align-self: start; position: static; }
   .story[data-mode="pin"] .story__heading { font-size: clamp(30px, 8vw, 44px); }
   .story__year { font-size: clamp(72px, 24vw, 128px); margin-top: 8px; }
   .story__progress { margin-top: 8px; }

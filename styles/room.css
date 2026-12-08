@@ -354,6 +354,21 @@
 }
 .room__back:hover { transform: translateX(-3px); }
 
+/* ---- arrival (CSS so it starts at first paint) ---- */
+.room__plate,
+.room__title,
+.room__sub,
+.room__slot:first-child {
+  animation: room-in 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.room__plate { animation-delay: 0.15s; }
+.room__title { animation-delay: 0.25s; }
+.room__sub { animation-delay: 0.35s; }
+.room__slot:first-child { animation-delay: 0.45s; }
+@keyframes room-in {
+  from { opacity: 0.001; transform: translateY(36px); } /* 0.001: see hero-rise */
+}
+
 /* ---- small screens and short screens: no sticky stack ---- */
 @media (max-width: 767px), (max-height: 639px) {
   .room__stack { gap: 24px; padding-bottom: 0; }
@@ -373,6 +388,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .room__plate,
+  .room__title,
+  .room__sub,
+  .room__slot:first-child { animation: room-fade 0.3s ease both; }
   .monitor__page,
   .ajar__leaf { animation: none; }
 }
+@keyframes room-fade { from { opacity: 0.001; } }
