@@ -58,6 +58,10 @@ ErrorDocument 404 /404.html
 
 RewriteEngine On
 
+# hidden folders too (Hostinger's Git deploy leaves a .git here), except
+# .well-known, which renewing the https certificate needs
+RewriteRule "(^|/)\\.(?!well-known/)" - [F,L]
+
 # one address: always https, always ${host} (www and http redirect here)
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^${hostRe}$ [NC]
@@ -105,7 +109,7 @@ for (const f of files.filter((f) => /\.(html|xml|txt)$/.test(f))) {
 }
 // escapes in the template above are easy to lose; a bad pattern locks out the whole site
 const ht = fs.readFileSync(path.join(dest, ".htaccess"), "utf8");
-for (const must of ['<FilesMatch "^\\.">', '<FilesMatch "\\.(html|txt|xml)$">', "RewriteRule ^(.+)$ $1.html [L]"]) {
+for (const must of ['<FilesMatch "^\\.">', '<FilesMatch "\\.(html|txt|xml)$">', "RewriteRule ^(.+)$ $1.html [L]", 'RewriteRule "(^|/)\\.(?!well-known/)" - [F,L]']) {
   if (!ht.includes(must)) problems.push(`.htaccess is missing: ${must}`);
 }
 for (const page of ["index.html", "404.html", "sitemap.xml", "robots.txt", "work/web-dev.html", "work/hackathons.html"]) {

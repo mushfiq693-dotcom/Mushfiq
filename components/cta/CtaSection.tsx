@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { useScrollTo } from "@/components/providers/SmoothScroll";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { EASE, prefersReducedMotion } from "@/lib/motion";
+import { VenomButton } from "@/components/fx/VenomButton";
 import { BusinessCard } from "./BusinessCard";
 
 /**
@@ -64,9 +65,7 @@ export function CtaSection() {
         </h2>
         <p className="cta__text">{c.paragraph}</p>
         <div className="cta__actions">
-          <a className="btn" href={c.primaryHref}>
-            {c.primary}
-          </a>
+          <VenomButton href={c.primaryHref}>{c.primary}</VenomButton>
           <a
             className="text-link"
             href="#doors"

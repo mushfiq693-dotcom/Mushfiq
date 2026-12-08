@@ -29,12 +29,12 @@ export const site = {
   cvHref: null as string | null, // TODO: public/cv.pdf
 
   socials: [
-    { label: "GitHub", href: null },
-    { label: "LinkedIn", href: null },
-    { label: "YouTube", href: null },
-    { label: "Facebook", href: null },
-    { label: "Instagram", href: null },
-    { label: "Codeforces", href: null },
+    { label: "GitHub", href: "https://github.com/mushfiq693-dotcom" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/mushfique693/" },
+    { label: "YouTube", href: "https://www.youtube.com/@mushfiq_o0o0" },
+    { label: "Facebook", href: "https://www.facebook.com/km.rahman.376" },
+    { label: "Instagram", href: "https://www.instagram.com/mushfiq_o9/" },
+    { label: "Codeforces", href: null }, // TODO
   ] satisfies SocialLink[],
 
   // Flip-card roles, in this order.
@@ -67,7 +67,7 @@ export const site = {
   hero: {
     greeting: "Hi, I'm Mushfiq.",
     lead: "I am a",
-    primaryCta: "Start a project →",
+    primaryCta: "Let's Collaborate",
     secondaryCta: "See my work",
     abilitySticker: "My ability card →",
     photoAlt:
@@ -109,7 +109,7 @@ export const site = {
     headingLine2: "Let's ship it together.",
     paragraph:
       "I'm a CSE student who builds full-stack products end to end, from database to deployed site. Tell me what you're building, and I'll get back to you within a day.",
-    primary: "Start a project →",
+    primary: "Let's Collaborate",
     primaryHref: "mailto:mushfiq693@gmail.com",
     secondary: "See my work",
     // The business card beside the heading: turn it over for the email.

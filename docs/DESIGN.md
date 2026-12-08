@@ -36,7 +36,7 @@ Layout (desktop): two columns. Left 55 %: text. Right 45 %: photo.
   - Every ~2.2 s the top sheet **flips over the rings** (rotateX from 0° to −180°, transform-origin top, ~0.6 s, ease `power2.inOut`) and the next role is revealed underneath. Slight stack of 2–3 sheet edges visible below the card.
   - Small counter in the card's bottom-right corner: `03 / 05`.
   - Hover pauses the flipping; clicking flips to the next role immediately.
-- Two buttons: primary pill `Start a project →` (scrolls to CTA), secondary text link `See my work` (scrolls to doors).
+- Two buttons: primary pill `Let's Collaborate` (venom button: glossy black pill whose tendrils reach for a nearby mouse, `components/fx/VenomButton.tsx`) (scrolls to CTA), secondary text link `See my work` (scrolls to doors).
 - **Photo**: `toji-bw.png`, bottom-aligned, large. Gentle parallax on scroll (moves up slower than the text). A tiny tilted sticker near the photo: `My ability card →` (opens a small modal with a "stat card": languages, stack, CP handles, a nice easter egg).
 
 Entrance on load: text lines slide up with stagger, card drops in, photo fades in from 20 px lower.
@@ -86,7 +86,7 @@ Pinned section (frames 16–24).
 
 - Eyebrow with green dot: `• Open to internships & freelance`
 - Huge two-line heading: `Got an idea?` / `Let's ship it together.` (second line muted)
-- Short paragraph (from CONTENT.md), buttons `Start a project →` (mailto) and `See my work`.
+- Short paragraph (from CONTENT.md), buttons `Let's Collaborate` (mailto) and `See my work`.
 - Colour photo `toji-color.png` appears here, small and friendly, or as a hover reveal. Decide in the style phase.
 - Footer: socials (TODO links), email, a closing motivational line (`site.footer`).
 

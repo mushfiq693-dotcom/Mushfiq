@@ -1,0 +1,68 @@
+# Every push to main builds the site and puts the built files on the
+# `hostinger` branch. Hostinger (hPanel → Advanced → Git, auto deployment)
+# pulls that branch into public_html/mushfiq, so a push goes live by itself.
+#
+# The `hostinger` branch only ever holds built files: never edit it by hand.
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write # to push the hostinger branch
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false # let a running deploy finish; the next one follows
+
+env:
+  SITE_URL: https://mushfiq.zeninnn.com
+  DEPLOY_BRANCH: hostinger
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build the site
+        run: npm run build:site -- "$SITE_URL"
+
+      - name: Publish to the hostinger branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPO="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # keep the branch's history linear, so Hostinger's pull always fast-forwards
+          if git ls-remote --exit-code --heads "$REPO" "$DEPLOY_BRANCH" >/dev/null; then
+            git clone --quiet --depth 1 --branch "$DEPLOY_BRANCH" "$REPO" deploy
+          else
+            git init --quiet -b "$DEPLOY_BRANCH" deploy
+            git -C deploy remote add origin "$REPO"
+          fi
+          # replace everything except the repo itself with the new build
+          find deploy -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a site/. deploy/
+          cd deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The built site is unchanged; nothing to deploy."
+            exit 0
+          fi
+          git commit --quiet -m "Deploy ${GITHUB_SHA::7}"
+          git push --quiet origin "$DEPLOY_BRANCH"
+          echo "Deployed ${GITHUB_SHA::7} to the $DEPLOY_BRANCH branch."

@@ -9,7 +9,7 @@ Anything marked **TODO** = Toji will fill in later. Render a clean placeholder.
 - Eyebrow: `CSE Undergrad @ GSTU`
 - Location: Gopalganj, Bangladesh (timezone Asia/Dhaka)
 - Email: **mushfiq693@gmail.com**
-- GitHub: TODO · LinkedIn: TODO · YouTube: TODO · Facebook: TODO · Instagram: TODO · Codeforces: TODO
+- GitHub: https://github.com/mushfiq693-dotcom · LinkedIn: https://www.linkedin.com/in/mushfique693/ · YouTube: https://www.youtube.com/@mushfiq_o0o0 · Facebook: https://www.facebook.com/km.rahman.376 · Instagram: https://www.instagram.com/mushfiq_o9/ · Codeforces: TODO
 - CV PDF: TODO (`public/cv.pdf`)
 
 ## Flip-card roles (in this order)
@@ -90,7 +90,7 @@ Newest first. The giant year rolls from 2026 → 2025.
 - Eyebrow: `Open to internships & freelance`
 - Heading: `Got an idea?` / `Let's ship it together.`
 - Paragraph: I'm a CSE student who builds full-stack products end to end, from database to deployed site. Tell me what you're building, and I'll get back to you within a day.
-- Primary button: `Start a project →` → `mailto:mushfiq693@gmail.com`
+- Primary button: `Let's Collaborate` (venom button: glossy black pill whose tendrils reach for a nearby mouse, `components/fx/VenomButton.tsx`) → `mailto:mushfiq693@gmail.com`
 - Secondary: `See my work` → doors
 
 ## Ability card (easter-egg modal)

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { site } from "@/content/site";
+import { VenomButton } from "@/components/fx/VenomButton";
 import { useScrollTo } from "@/components/providers/SmoothScroll";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -72,9 +73,9 @@ export function Hero() {
           </div>
 
           <div className="hero__actions">
-            <a href="#contact" className="btn" onClick={(e) => go(e, "#contact")}>
+            <VenomButton href="#contact" onClick={(e) => go(e, "#contact")}>
               {site.hero.primaryCta}
-            </a>
+            </VenomButton>
             <a href="#doors" className="text-link" onClick={(e) => go(e, "#doors")}>
               {site.hero.secondaryCta}
             </a>
