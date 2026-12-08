@@ -30,13 +30,13 @@ export function SiteFooter() {
         <a
           href="#home"
           className="footer__logo"
-          aria-label={`${site.handle}, back to top`}
+          aria-label={`${site.heroName}, back to top`}
           onClick={(e) => {
             e.preventDefault();
             scrollTo(0);
           }}
         >
-          {site.handle}
+          {site.heroName}
         </a>
 
         <nav className="footer__socials" aria-label={ui.socialsLabel}>

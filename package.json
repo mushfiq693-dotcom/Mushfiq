@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:artifact": "node scripts/build-artifact.mjs",
+    "build:site": "node scripts/build-site.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useAppNavigate, useAppPath } from "@/lib/app-router";
 import type { DoorId } from "@/content/doors";
 import { gsap } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -41,8 +41,8 @@ type Flight = { path: string; hash?: string; returnDoor?: DoorId; claimed?: bool
  * The door zoom itself lives in DoorsSection; this handles the cut.
  */
 export function PageTransitionProvider({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  const pathname = usePathname();
+  const navigateTo = useAppNavigate();
+  const pathname = useAppPath();
   const scrollTo = useScrollTo();
   const jumpTo = useJumpTo();
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -70,11 +70,11 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
         ease: "power2.in",
         overwrite: true,
         onComplete: () => {
-          gsap.delayedCall(opts.hold ?? 0.15, () => router.push(path, { scroll: false }));
+          gsap.delayedCall(opts.hold ?? 0.15, () => navigateTo(path));
         },
       });
     },
-    [pathname, router, scrollTo],
+    [pathname, navigateTo, scrollTo],
   );
 
   const reveal = useCallback(

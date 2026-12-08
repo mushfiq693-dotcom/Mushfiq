@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { doors, type DoorId } from "@/content/doors";
+import { ARTIFACT } from "@/lib/app-router";
 import { site } from "@/content/site";
 import { usePageTransition } from "@/components/providers/PageTransition";
 import { useJumpTo } from "@/components/providers/SmoothScroll";
@@ -48,6 +49,7 @@ export function DoorsSection() {
 
   // Rooms are tiny static pages: fetch them early so entering is instant.
   useEffect(() => {
+    if (ARTIFACT) return; // one document: nothing to fetch
     doors.forEach((d) => router.prefetch(roomHref(d.id)));
   }, [router]);
 

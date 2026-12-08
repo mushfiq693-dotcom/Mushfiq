@@ -39,7 +39,8 @@ export function LocalClock({ timeZone, place }: Props) {
         <time className="clock__time" suppressHydrationWarning>
           {time ?? "--:--"}
         </time>
-        <span className="clock__place"> · {place}</span>
+        {/* the place isn't shown, but "local time" needs it to mean anything */}
+        <span className="sr-only"> in {place}</span>
       </span>
       {date && <span className="clock__date">{date}</span>}
     </div>

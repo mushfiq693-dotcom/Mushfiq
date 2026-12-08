@@ -33,7 +33,7 @@ export function Door({ door, panelSide, open, onOpen, onClose, onTap, onEnter }:
       data-door={door.id}
       data-open={open}
       data-panel={panelSide}
-      style={{ "--door": `var(--door-${door.order})` } as React.CSSProperties}
+      style={{ "--door": `var(--door-${door.order})`, "--on-door": `var(--on-door-${door.order})` } as React.CSSProperties}
       onPointerEnter={(e) => e.pointerType === "mouse" && onOpen()}
       onPointerLeave={(e) => e.pointerType === "mouse" && onClose()}
     >
@@ -76,12 +76,18 @@ export function Door({ door, panelSide, open, onOpen, onClose, onTap, onEnter }:
         <span className="door__pool" aria-hidden="true" />
       </div>
 
+      {/* a door hanger on a brass nail beside the door; it swings in when
+          the door opens (desktop). On phones it's plain text under the door. */}
       <div className="door__panel" id={panelId}>
+        <span className="door__nail" aria-hidden="true" />
+        <span className="door__hole" aria-hidden="true" />
         <p className="door__panel-title">{door.roomTitle}</p>
         <p className="door__panel-sub">{door.roomSubtitle}</p>
         <ul className="door__services">
-          {door.services.map((s) => (
-            <li key={s}>{s}</li>
+          {door.services.map((s, i) => (
+            <li key={s} style={{ "--i": i } as React.CSSProperties}>
+              {s}
+            </li>
           ))}
         </ul>
       </div>

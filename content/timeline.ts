@@ -16,6 +16,13 @@ export const timeline: TimelineEntry[] = [
   {
     year: 2026,
     date: "Dec 2026",
+    title: "Campus Ambassador · RUET CSE Fest 2k27",
+    org: "Rajshahi University of Engineering & Technology",
+    bullets: ["Selected as the fest's campus ambassador at GSTU"],
+  },
+  {
+    year: 2026,
+    date: "Dec 2026",
     title: "AETHERMIND Innovation Challenge",
     org: "BRAC University Computer Club · Team Zen'in Clan",
     bullets: [
@@ -25,21 +32,22 @@ export const timeline: TimelineEntry[] = [
   },
   {
     year: 2026,
-    date: "Oct 2026",
+    date: "Nov 2026",
     title: "NASA Space Apps Challenge",
     org: "Global hackathon",
     bullets: [
       "Built **FireChronicle**: harmonizing MODIS & VIIRS satellite fire hot-spots, Bangladesh first",
+      "Earned the **Galactic Problem Solver** certificate",
     ],
   },
   {
     year: 2026,
-    date: "Sep 2026",
+    date: "Aug 2026",
     title: "National Hackathon · IT Carnival 2026",
-    org: "PSTU",
+    org: "PSTU · Team Zen'in Clan",
     bullets: [
       "Built **HelpGuru**, an emergency response & resource optimization platform: live dispatcher map, AI decision engine, real-time updates",
-      "Cleared the qualification round",
+      "**1st Runner Up**, with a 20,000 BDT prize",
     ],
   },
   {

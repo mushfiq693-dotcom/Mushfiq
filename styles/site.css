@@ -53,14 +53,26 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
+/* the logo: "toji." decodes into "Zen'in Clan" (ClanLogo) */
 .nav__logo {
+  display: inline-grid;
+  flex: none;
   color: var(--ink);
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: var(--display-weight);
   letter-spacing: -0.02em;
+  white-space: nowrap;
   text-decoration: none;
 }
+/* both spans share one cell; the invisible one holds the wider word's width */
+.nav__logo-size,
+.nav__logo-text { grid-area: 1 / 1; }
+.nav__logo-size { visibility: hidden; }
+.nav__logo-text { transition: color 0.3s ease; }
+/* the team name in the lotus door colour; mid-scramble in muted ink */
+.nav__logo-text[data-word="clan"] { color: var(--door-1); }
+.nav__logo-text[data-word="scramble"] { color: var(--muted); }
 .nav__links {
   display: flex;
   gap: 22px;
@@ -68,6 +80,7 @@
   padding: 0;
   list-style: none;
 }
+.nav__links { white-space: nowrap; }
 .nav__links a,
 .nav__sheet a {
   color: var(--muted);
@@ -77,8 +90,32 @@
 .nav__links a:hover,
 .nav__sheet a:hover { color: var(--ink); }
 .nav__links a[aria-current="page"],
+.nav__sheet a[aria-current="page"] { color: var(--ink); }
+/* the underline slides in from the left and out to the right */
+.nav__links a {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+}
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.nav__links a:hover::after,
+.nav__links a:focus-visible::after,
+.nav__links a[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
 .nav__sheet a[aria-current="page"] {
-  color: var(--ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
@@ -171,14 +208,94 @@
   letter-spacing: var(--display-track);
   line-height: 1.02;
 }
-/* masked line reveal: padding keeps descenders (q, comma) inside the mask */
+/* masked line reveal: padding keeps descenders (q, comma) inside the mask,
+   and room above for letters lifted by the cursor (LiveLetters) */
 .line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  padding: 0.22em 0 0.14em;
+  margin: -0.22em 0 -0.14em;
 }
 .line__inner { display: block; }
+
+/* ---- TypedLine: the eyebrow types itself out behind a caret ---- */
+.typed { --t0: 0.45s; --step: 45ms; }
+.typed--again { --t0: 0s; --step: 32ms; }
+.typed__ch { position: relative; }
+.typed--run .typed__ch,
+.typed--again .typed__ch {
+  animation: typed-on 1ms linear both;
+  animation-delay: calc(var(--t0) + var(--i) * var(--step));
+}
+@keyframes typed-on {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* the caret: each letter shows it for its own moment; the last one blinks */
+.typed__ch::after {
+  content: "";
+  position: absolute;
+  top: 0.06em;
+  bottom: 0;
+  right: -3px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--door-1);
+  opacity: 0;
+}
+.typed--run .typed__ch::after,
+.typed--again .typed__ch::after {
+  animation: typed-caret var(--step) linear; /* no fill: hidden again after its moment */
+  animation-delay: calc(var(--t0) + var(--i) * var(--step));
+}
+.typed--run .typed__ch:last-child::after,
+.typed--again .typed__ch:last-child::after {
+  animation: typed-blink 0.5s steps(1, end) 5;
+  animation-delay: calc(var(--t0) + (var(--n) - 1) * var(--step));
+}
+@keyframes typed-caret {
+  from, to { opacity: 1; }
+}
+@keyframes typed-blink {
+  0% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ---- LiveLetters: letters near the cursor lift and light up ---- */
+/* inherited, so each letter's coloured copy (::after) gets the value */
+@property --f { syntax: "<number>"; inherits: true; initial-value: 0; } /* cursor */
+@property --w { syntax: "<number>"; inherits: true; initial-value: 0; } /* wave */
+.live__word {
+  display: inline-block;
+  white-space: nowrap; /* never break inside a word */
+}
+.live__ch {
+  --dir: 1;
+  position: relative;
+  display: inline-block;
+  transform:
+    translateY(calc(max(var(--f), var(--w)) * -0.16em))
+    rotate(calc(var(--f) * var(--dir) * 7deg));
+  transition: --f 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); /* springs past, then settles */
+}
+/* the coloured copy sits on the letter and fades in */
+.live__ch::after {
+  content: attr(data-c);
+  position: absolute;
+  inset: 0;
+  color: var(--c);
+  opacity: max(var(--f), var(--w));
+  pointer-events: none;
+}
+/* once after the entrance, and again on a tap: a colour wave left to right */
+.live--wave .live__ch {
+  animation: live-wave 0.9s ease-in-out both;
+  animation-delay: calc(1.25s + var(--i) * 45ms);
+}
+@keyframes live-wave {
+  0%, 100% { --w: 0; }
+  40% { --w: 1; }
+}
 .hero__lead { color: var(--muted); }
 
 .hero__card { margin-top: 30px; }
@@ -222,26 +339,39 @@
   filter: brightness(calc(1 - var(--tp) * 0.4)) contrast(calc(1 + var(--tp) * 0.08));
 }
 
-.sticker {
+/* Colour under the cursor: a round lens follows the pointer, holding the
+   colour photo moved the opposite way so it stays put (HeroReveal). Both move
+   by transform only; the lens's soft edge is a fixed mask that travels with it. */
+.reveal {
   position: absolute;
-  z-index: 3;
-  left: 0;
-  bottom: 20%;
-  padding: 9px 13px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--bg);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  transform: rotate(-6deg);
-  box-shadow: 0 8px 18px -8px var(--shadow-ink);
-  cursor: pointer;
-  transition: box-shadow 0.25s ease;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
 }
-.sticker:hover { box-shadow: 0 12px 24px -8px var(--shadow-ink); }
+.reveal__lens {
+  --d: clamp(150px, 15vw, 220px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--d);
+  height: var(--d);
+  overflow: hidden;
+  border-radius: 50%;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%);
+  mask-image: radial-gradient(circle, #000 52%, transparent 71%);
+  will-change: transform, opacity;
+}
+.reveal__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  will-change: transform;
+  /* the same "lights off" dimming as the black-and-white photo */
+  filter: brightness(calc(1 - var(--tp) * 0.4));
+}
 
 /* ================= flip card ================= */
 .flip {
@@ -387,6 +517,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .typed__ch { animation: none !important; }
+  .typed__ch::after { display: none; }
+  /* letters change colour on hover, but never move or wave */
+  .live__ch { transform: none; }
+  .live--wave .live__ch { animation: none; }
+  .nav__links a::after,
+  .nav__logo-text { transition: none; }
   .flip__anim { display: none; }
   .flip__static { display: block; }
 }
@@ -502,7 +639,7 @@
  * Pure CSS, so it starts at first paint rather than after hydration (the
  * hero text and photo are the page's LCP elements). Same choreography the
  * GSAP timeline had: eyebrow → headline lines → photo → card → buttons →
- * strip → sticker.
+ * strip.
  */
 .hero__eyebrow { animation: hero-rise 0.6s var(--ease-out) 0.15s both; --from-y: 16px; }
 .line__inner { animation: hero-line 1s var(--ease-out) both; }
@@ -512,7 +649,6 @@
 .hero__card { animation: hero-rise 0.9s var(--ease-out) 0.6s both; --from-y: -56px; }
 .hero__actions { animation: hero-rise 0.6s var(--ease-out) 0.85s both; --from-y: 18px; }
 .strip { animation: fade-in 0.6s ease 1.05s both; }
-.sticker { animation: hero-sticker 0.6s cubic-bezier(0.34, 1.8, 0.64, 1) 1.25s both; }
 
 :root { --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1); /* ≈ power3.out */ }
 /* 0.001, not 0: invisible, but Chrome skips elements at exactly opacity 0
@@ -524,9 +660,6 @@
 @keyframes hero-line {
   from { transform: translateY(110%); }
 }
-@keyframes hero-sticker {
-  from { opacity: 0; transform: scale(0.8) rotate(-16deg); }
-}
 @keyframes fade-in { from { opacity: 0.001; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -535,6 +668,5 @@
   .hero__photo,
   .hero__card,
   .hero__actions,
-  .strip,
-  .sticker { animation: fade-in 0.3s ease both; }
+  .strip { animation: fade-in 0.3s ease both; }
 }

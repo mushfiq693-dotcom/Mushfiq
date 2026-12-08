@@ -17,7 +17,7 @@ Read these before writing any code:
 - **Lenis** for smooth scrolling (synced with ScrollTrigger)
 - Framer Motion only for small component micro-interactions (hover, flip card, page enter)
 - Doors and mockups are built with **CSS 3D transforms + SVG**. No Three.js unless a phase explicitly asks for it
-- Fonts via `next/font`. Deploy target: Vercel (free `vercel.app` domain)
+- Fonts via `next/font`. Deploy target: Hostinger shared hosting at https://mushfiq.zeninnn.com (`npm run build:site -- https://mushfiq.zeninnn.com` → upload `site.zip` into the subdomain folder)
 
 ## Rules
 

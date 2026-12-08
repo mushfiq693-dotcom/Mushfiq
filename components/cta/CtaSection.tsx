@@ -1,17 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { site } from "@/content/site";
 import { useScrollTo } from "@/components/providers/SmoothScroll";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { EASE, prefersReducedMotion } from "@/lib/motion";
+import { BusinessCard } from "./BusinessCard";
 
 /**
  * Beat 5: "Got an idea?"
- * The colour photo stands in a lit arched doorway, an open door to match
- * "open to internships". Scrolling in switches the doorway's light on
- * (a dark layer fades out), so the page turns colourful here.
+ * Beside the heading, a business card (BusinessCard) that rises in as the
+ * section scrolls in; turn it over for the email.
  */
 export function CtaSection() {
   const rootRef = useRef<HTMLElement>(null);
@@ -24,13 +23,12 @@ export function CtaSection() {
       const rest = q(".cta__eyebrow, .cta__text, .cta__actions");
 
       if (prefersReducedMotion()) {
-        gsap.from([...lines, ...rest, ...q(".cta__door")], {
+        gsap.from([...lines, ...rest, ...q(".bcard-wrap")], {
           opacity: 0,
           duration: 0.3,
           stagger: 0.04,
           scrollTrigger: { trigger: rootRef.current, start: "top 70%", once: true },
         });
-        gsap.set(q(".cta__dark"), { opacity: 0 });
         return;
       }
 
@@ -41,10 +39,8 @@ export function CtaSection() {
         .from(q(".cta__eyebrow"), { opacity: 0, y: 16, duration: 0.3 }, 0)
         .from(lines, { yPercent: 110, duration: 0.6, stagger: 0.12, ease: EASE.out }, 0.05)
         .from(q(".cta__text, .cta__actions"), { opacity: 0, y: 24, duration: 0.4, stagger: 0.08 }, 0.35)
-        // the doorway rises in, then its light switches on
-        .from(q(".cta__door"), { y: 80, opacity: 0, duration: 0.6, ease: EASE.out }, 0.1)
-        .to(q(".cta__dark"), { opacity: 0, duration: 0.45, ease: "power2.in" }, 0.45)
-        .from(q(".cta__spill"), { opacity: 0, duration: 0.4 }, 0.6);
+        // the card rises in, tipped, and settles
+        .from(q(".bcard-wrap"), { y: 80, rotation: 6, opacity: 0, duration: 0.7, ease: EASE.out }, 0.1);
     },
     { scope: rootRef },
   );
@@ -85,19 +81,7 @@ export function CtaSection() {
       </div>
 
       <div className="cta__visual">
-        <figure className="cta__door">
-          <span className="cta__light" aria-hidden="true" />
-          <Image
-            className="cta__img"
-            src="/images/toji-color.png"
-            alt={c.photoAlt}
-            width={713}
-            height={1006}
-            sizes="(max-width: 860px) 60vw, 28vw"
-          />
-          <span className="cta__dark" aria-hidden="true" />
-        </figure>
-        <span className="cta__spill" aria-hidden="true" />
+        <BusinessCard />
       </div>
     </section>
   );

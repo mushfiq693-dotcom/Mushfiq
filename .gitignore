@@ -42,3 +42,9 @@ next-env.d.ts
 
 # inspiration video, frames and screenshots: local reference only, never published
 /reference/
+/.next-artifact/
+/.artifact/
+/.next-site/
+/site/
+/site.zip
+/.samples/

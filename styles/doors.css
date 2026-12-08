@@ -294,29 +294,44 @@
 }
 
 /* ---- services panel ---- */
+/* ---- the services panel: a door hanger on a brass nail ----
+ * It hangs beside the door and swings in on its string when the door opens,
+ * pivoting on the nail; the services drop in one by one. */
 .door__panel {
+  --pivot: -30px; /* the nail, above the hanger */
+  --rest: -1.5deg; /* how it settles */
   position: absolute;
   z-index: 5;
-  top: 26%;
-  width: 270px;
-  padding: 18px 20px 20px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: color-mix(in oklab, var(--surface) 90%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 24px 50px -24px var(--shadow-ink);
+  top: calc(26% + 26px);
+  width: 250px;
+  padding: 26px 20px 20px;
+  border-radius: 10px 10px 12px 12px;
+  background: color-mix(in oklab, var(--c-paper) 82%, var(--door-4));
+  color: var(--c-silt);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 26px 40px -22px rgb(0 0 0 / 0.75);
+  transform-origin: 50% var(--pivot);
+  transform: rotate(var(--rest));
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: opacity 0.25s ease;
 }
-.door[data-panel="right"] .door__panel { left: calc(100% + 20px); transform: translateX(-10px); }
-.door[data-panel="left"] .door__panel { right: calc(100% + 20px); transform: translateX(10px); }
+.door[data-panel="right"] .door__panel { left: calc(100% + 20px); }
+.door[data-panel="left"] .door__panel { right: calc(100% + 20px); --rest: 1.5deg; }
 .door[data-open="true"] .door__panel {
   opacity: 1;
-  transform: none;
   pointer-events: auto;
-  transition-delay: 0.08s;
+  transition-duration: 0.15s;
+  animation: hanger-swing 1.4s cubic-bezier(0.3, 0.6, 0.4, 1) both;
+}
+/* swings out from the door's side, then damps down to rest */
+@keyframes hanger-swing {
+  0% { transform: rotate(calc(var(--rest) * -12)); }
+  32% { transform: rotate(calc(var(--rest) * 5)); }
+  58% { transform: rotate(calc(var(--rest) * -2.2)); }
+  80% { transform: rotate(calc(var(--rest) * 1.8)); }
+  100% { transform: rotate(var(--rest)); }
 }
 /* invisible bridge over the gap, so moving the mouse from the door onto
    its panel doesn't count as leaving the door */
@@ -329,8 +344,50 @@
 }
 .door[data-panel="right"] .door__panel::before { right: 100%; }
 .door[data-panel="left"] .door__panel::before { left: 100%; }
+
+/* brass nail in the wall, the twine down to the hanger's eyelet */
+.door__nail {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pivot) - 6px);
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3dfa6, var(--c-brass) 48%, #6f5420);
+  box-shadow: 1px 3px 4px -1px rgb(0 0 0 / 0.6);
+}
+.door__nail::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 6px;
+  width: 1.5px;
+  height: calc(var(--pivot) * -1 + 17px);
+  margin-left: -0.75px;
+  background: #b9a77e;
+}
+.door__hole {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.5),
+    0 0 0 2.5px var(--c-brass);
+}
+
+/* the room's name on a band of its door colour */
 .door__panel-title {
-  margin: 0 0 4px;
+  margin: 12px -20px 10px;
+  padding: 9px 20px;
+  background: var(--door);
+  color: var(--on-door);
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: var(--display-weight);
@@ -338,7 +395,7 @@
 }
 .door__panel-sub {
   margin: 0 0 14px;
-  color: var(--muted);
+  color: #4b5d55;
   font-size: 13px;
   line-height: 1.45;
 }
@@ -360,9 +417,15 @@
   flex: none;
   width: 7px;
   height: 7px;
-  border-radius: 50%;
-  background: var(--door);
-  transform: translateY(-1px);
+  background: color-mix(in oklab, var(--door) 78%, var(--c-silt));
+  transform: translateY(-1px) rotate(45deg);
+}
+.door[data-open="true"] .door__services li {
+  animation: hanger-item 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.3s + var(--i) * 0.07s);
+}
+@keyframes hanger-item {
+  from { opacity: 0; transform: translateY(-8px); }
 }
 
 /* ---- floor ---- */
@@ -420,6 +483,15 @@
     pointer-events: auto;
   }
   .door__panel::before { display: none; }
+  /* plain text under the door: no hanger */
+  .door__panel,
+  .door[data-panel] .door__panel,
+  .door[data-open="true"] .door__panel { color: inherit; animation: none; }
+  .door__nail,
+  .door__hole { display: none; }
+  .door__panel-title { margin: 0 0 4px; padding: 0; background: none; color: inherit; }
+  .door__panel-sub { color: var(--muted); }
+  .door[data-open="true"] .door__services li { animation: none; }
   .door__plate { font-size: 9.5px; }
 }
 
@@ -429,5 +501,6 @@
   .door__lever { transition: none; }
   .door[data-open="true"] .door__leaf,
   .door[data-open="true"] .door__lever { transform: none; }
-  .door__panel { transition: opacity 0.3s ease; transform: none !important; }
+  .door__panel { transition: opacity 0.3s ease; transform: none !important; animation: none !important; }
+  .door[data-open="true"] .door__services li { animation: none; }
 }

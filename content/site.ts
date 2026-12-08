@@ -11,6 +11,12 @@ export const site = {
   fullName: "Kazi Mushfiqur Rahman",
   heroName: "Mushfiq",
   handle: "toji.",
+  // The hackathon team Toji founded. The nav logo decodes between the handle
+  // and this name.
+  clan: {
+    name: "Zen'in Clan",
+    logoLabel: "toji., founder of Zen'in Clan. Home",
+  },
   eyebrow: "CSE Undergrad @ GSTU",
   location: {
     city: "Gopalganj",
@@ -19,6 +25,7 @@ export const site = {
     timeZone: "Asia/Dhaka",
   },
   email: "mushfiq693@gmail.com",
+  phone: { display: "01627798166", href: "tel:+8801627798166" },
   cvHref: null as string | null, // TODO: public/cv.pdf
 
   socials: [
@@ -49,8 +56,8 @@ export const site = {
   // `section` links scroll to an id on the home page.
   nav: [
     { label: "Home", section: "home" },
-    { label: "Web Dev", door: "web-dev" },
-    { label: "App Dev", door: "app-dev" },
+    { label: "Web Development", door: "web-dev" },
+    { label: "App Development", door: "app-dev" },
     { label: "Motion Graphics", door: "motion" },
     { label: "Hackathons", door: "hackathons" },
     { label: "My Story", section: "story" },
@@ -76,6 +83,8 @@ export const site = {
     back: "← Back to the doors",
     visit: "Visit live site ↗",
     linkSoon: "Link coming soon",
+    // full-size photo view (hackathon prints)
+    viewer: { label: "Photo", prev: "Previous photo", next: "Next photo", close: "Close" },
     comingSoon: {
       label: "IN THE WORKS",
       title: "Coming soon",
@@ -103,7 +112,20 @@ export const site = {
     primary: "Start a project →",
     primaryHref: "mailto:mushfiq693@gmail.com",
     secondary: "See my work",
-    photoAlt: "Colour portrait of Mushfiq in a navy shirt, standing in a warmly lit doorway",
+    // The business card beside the heading: turn it over for the email.
+    card: {
+      title: "Founder of Zen'in Clan",
+      hint: "Turn over",
+      turnLabel: "Turn over to see my email",
+      line: "Database to deployed site. Open to internships & freelance.",
+      tags: ["Next.js", "Supabase", "TypeScript", "Gopalganj, BD"],
+      copy: "Copy",
+      copyLabel: "Copy my email address",
+      turnBack: "Turn back",
+      copied: "Email copied:",
+      copyFailed: "Couldn't copy. My email is",
+      photoAlt: "Colour portrait of Mushfiq in a navy shirt, in front of a mustard sun",
+    },
   },
 
   abilityCard: {
@@ -127,7 +149,8 @@ export const site = {
     photoAlt: "Colour portrait of Mushfiq",
   },
 
-  footer: "© 2026 Toji · Built with Next.js · Deployed on Vercel",
+  // the last line on the page
+  footer: "Start before you feel ready. Ship it, learn from it, and build the next one better.",
   footerUi: {
     socialsLabel: "Elsewhere",
     emailLabel: "Email",

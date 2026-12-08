@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { doors } from "@/content/doors";
 import { siteUrl } from "@/lib/site-url";
 
+// Built once at build time (also lets the site be exported as static files).
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => new URL(path, siteUrl).toString();
   return [

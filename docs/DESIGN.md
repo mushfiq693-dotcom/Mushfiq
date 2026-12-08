@@ -88,7 +88,7 @@ Pinned section (frames 16–24).
 - Huge two-line heading: `Got an idea?` / `Let's ship it together.` (second line muted)
 - Short paragraph (from CONTENT.md), buttons `Start a project →` (mailto) and `See my work`.
 - Colour photo `toji-color.png` appears here, small and friendly, or as a hover reveal. Decide in the style phase.
-- Footer: socials (TODO links), email, `© 2026 Toji · Built with Next.js · Deployed on Vercel`.
+- Footer: socials (TODO links), email, a closing motivational line (`site.footer`).
 
 ---
 

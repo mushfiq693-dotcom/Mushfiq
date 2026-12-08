@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { site } from "@/content/site";
 import { useScrollTo } from "@/components/providers/SmoothScroll";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
-import { AbilityCard } from "@/components/ability/AbilityCard";
 import { FlipCard } from "./FlipCard";
+import { HeroReveal } from "./HeroReveal";
+import { LiveLetters } from "./LiveLetters";
+import { TypedLine } from "./TypedLine";
 import { StatusStrip } from "./StatusStrip";
 
 function rolesSentence(roles: readonly string[]) {
@@ -18,13 +20,12 @@ export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
   const scrollTo = useScrollTo();
-  const [cardOpen, setCardOpen] = useState(false);
 
   useGSAP(
     () => {
       const root = rootRef.current;
       if (!root) return;
-      // The entrance (eyebrow, headline lines, card, buttons, photo, sticker,
+      // The entrance (eyebrow, headline lines, card, buttons, photo,
       // strip) is pure CSS in site.css, so it starts at first paint instead of
       // waiting for JavaScript: the hero text and photo are the LCP elements.
       if (prefersReducedMotion()) return; // no parallax
@@ -49,14 +50,13 @@ export function Hero() {
       <div className="hero__grid">
         <div className="hero__text">
           <p className="hero__eyebrow">
-            <span className="dot" aria-hidden="true" />
-            {site.eyebrow}
+            <TypedLine text={site.eyebrow} />
           </p>
 
           <h1 id="hero-title" className="hero__title">
             <span className="line">
               <span className="line__inner">
-                {site.hero.greeting}
+                <LiveLetters text={site.hero.greeting} />
               </span>
             </span>{" "}
             <span className="line hero__lead">
@@ -89,29 +89,20 @@ export function Hero() {
               <span className="hero__window" aria-hidden="true" />
               <Image
                 className="hero__img"
-                src="/images/toji-bw.png"
+                src="/images/toji-bw.webp"
                 alt={site.hero.photoAlt}
                 width={712}
                 height={1012}
                 priority
                 sizes="(max-width: 820px) 70vw, 36vw"
               />
+              <HeroReveal />
             </div>
-            <button
-              type="button"
-              className="sticker"
-             
-              aria-haspopup="dialog"
-              onClick={() => setCardOpen(true)}
-            >
-              {site.hero.abilitySticker}
-            </button>
           </div>
         </div>
       </div>
 
       <StatusStrip />
-      <AbilityCard open={cardOpen} onClose={() => setCardOpen(false)} />
     </section>
   );
 }

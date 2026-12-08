@@ -2,6 +2,7 @@ import type { Project } from "@/content/projects";
 import { site } from "@/content/site";
 import { MonitorMockup } from "./MonitorMockup";
 import { PhoneMockups } from "./PhoneMockups";
+import { PrintsMockup } from "./PrintsMockup";
 
 /** One project: the story on the left, the thing itself on the right. */
 export function ProjectCard({ project: p, priority }: { project: Project; priority?: boolean }) {
@@ -24,12 +25,13 @@ export function ProjectCard({ project: p, priority }: { project: Project; priori
             <li key={t}>{t}</li>
           ))}
         </ul>
+        {/* events (prints) have nothing to visit unless a link is given */}
         {p.link ? (
           <a className="btn card__cta" href={p.link} target="_blank" rel="noopener noreferrer">
             {site.room.visit}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-        ) : (
+        ) : p.mockup === "prints" ? null : (
           <span className="card__cta card__cta--soon" aria-disabled="true">
             {site.room.linkSoon}
           </span>
@@ -37,7 +39,9 @@ export function ProjectCard({ project: p, priority }: { project: Project; priori
       </div>
 
       <div className="card__visual">
-        {p.mockup === "phone" ? (
+        {p.mockup === "prints" && p.prints ? (
+          <PrintsMockup prints={p.prints} seal={p.seal} priority={priority} />
+        ) : p.mockup === "phone" ? (
           <PhoneMockups screens={p.screens ?? [{ src: p.screenshot, alt: p.screenshotAlt }]} priority={priority} />
         ) : (
           <MonitorMockup src={p.screenshot} alt={p.screenshotAlt} priority={priority} />

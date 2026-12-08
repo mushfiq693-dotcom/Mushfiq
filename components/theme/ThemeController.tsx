@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useAppPath } from "@/lib/app-router";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { DUR, EASE, prefersReducedMotion } from "@/lib/motion";
 import { readStoredTheme, storeTheme, type Theme } from "@/lib/theme";
@@ -31,7 +31,7 @@ const SCRUB_TRIGGER_ID = "home";
  *   localStorage, and the scroll scrub is switched off.
  */
 export function ThemeController({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useAppPath();
   const [theme, setTheme] = useState<Theme>("light");
   const [manual, setManual] = useState<boolean | null>(null); // null until storage is read
   const themeRef = useRef<Theme>("light");

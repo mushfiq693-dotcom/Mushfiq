@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { AppLink, useAppPath } from "@/lib/app-router";
 import { site } from "@/content/site";
 import { usePageTransition } from "@/components/providers/PageTransition";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { DUR, EASE, prefersReducedMotion } from "@/lib/motion";
+import { ClanLogo } from "./ClanLogo";
 import { LocalClock } from "./LocalClock";
 
 type NavItem = (typeof site.nav)[number];
@@ -18,7 +18,7 @@ function hrefFor(item: NavItem): string {
 }
 
 export function SiteNav() {
-  const pathname = usePathname();
+  const pathname = useAppPath();
   const { go: navigate } = usePageTransition();
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -61,18 +61,16 @@ export function SiteNav() {
     const current = href === pathname;
     return (
       <li key={item.label}>
-        <Link href={href} scroll={false} aria-current={current ? "page" : undefined} onClick={(e) => go(e, href)}>
+        <AppLink href={href} aria-current={current ? "page" : undefined} onClick={(e) => go(e, href)}>
           {item.label}
-        </Link>
+        </AppLink>
       </li>
     );
   });
 
   return (
     <header ref={navRef} className="nav" data-enter="">
-      <Link href="/" scroll={false} className="nav__logo" onClick={(e) => go(e, "/")} aria-label={`${site.handle} home`}>
-        {site.handle}
-      </Link>
+      <ClanLogo onClick={(e) => go(e, "/")} />
 
       <nav aria-label="Main" className="nav__main">
         <ul className="nav__links">{links}</ul>

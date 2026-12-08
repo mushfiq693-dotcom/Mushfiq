@@ -105,7 +105,7 @@ export function AbilityCard({ open, onClose }: Props) {
 
           <div className="ability__portrait">
             <span className="ability__light" aria-hidden="true" />
-            <Image src="/images/toji-color.png" alt={ui.photoAlt} width={713} height={1006} sizes="220px" />
+            <Image src="/images/toji-color.webp" alt={ui.photoAlt} width={713} height={1006} sizes="220px" />
           </div>
 
           <div className="ability__plate">

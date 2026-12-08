@@ -69,11 +69,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    // The font variables must sit on <html>: globals.css builds --font-display
+    // and --font-body from them on :root, and a var() that isn't defined there
+    // leaves the whole font stack empty (system font).
+    <html lang="en" data-theme="light" className={`${bricolage.variable} ${figtree.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body className={`${bricolage.variable} ${figtree.variable}`}>
+      <body>
         <SmoothScrollProvider>
           <PageTransitionProvider>
             <ThemeController>

@@ -32,6 +32,11 @@
   --door-2: #2b8579; /* App Dev: Hyacinth teal */
   --door-3: #6e2434; /* Motion Graphics: Oxblood */
   --door-4: #d6c49e; /* Hackathons: Jute */
+  /* text on each door colour (the door hanger's band) */
+  --on-door-1: #fff;
+  --on-door-2: #fff;
+  --on-door-3: #fff;
+  --on-door-4: var(--c-silt);
 
   /* ---- theme sets ---- */
   --bg-light: var(--c-river-mist);

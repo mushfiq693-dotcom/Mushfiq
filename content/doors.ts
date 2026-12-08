@@ -18,7 +18,7 @@ export const doors: Door[] = [
   {
     id: "web-dev",
     order: 1,
-    nameplate: "WEB DEV",
+    nameplate: "WEB DEVELOPMENT",
     roomTitle: "Web Development",
     roomSubtitle: "Full-stack web apps, from schema to pixel.",
     services: [
@@ -32,7 +32,7 @@ export const doors: Door[] = [
   {
     id: "app-dev",
     order: 2,
-    nameplate: "APP DEV",
+    nameplate: "APP DEVELOPMENT",
     roomTitle: "App Development",
     roomSubtitle: "Cross-platform apps people actually open every day.",
     services: [

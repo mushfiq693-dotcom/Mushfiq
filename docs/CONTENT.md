@@ -43,7 +43,7 @@ Anything marked **TODO** = Toji will fill in later. Render a clean placeholder.
 - Description: An interactive textbook for data structures and algorithms. Watch sorting and data structures move step by step, trace C++ line by line with a call-stack debugger, then test yourself with quizzes and Bug Hunt challenges, with every step explained in English and Bangla ("বাংলায় বুঝি").
 - Tags: `Next.js 15` `TypeScript` `Supabase` `Framer Motion` `Bangla + English`
 - Live link: https://algoohub.vercel.app
-- Mockup: **desktop monitor** showing `public/projects/algohub.png` (the Editorial Textbook landing page: warm off-white, serif headline "Don't just *memorize* DSA codes.", bar-chart figure, contents list). Auto-scroll the screenshot inside the monitor.
+- Mockup: **desktop monitor** showing `public/projects/algohub.webp` (the Editorial Textbook landing page: warm off-white, serif headline "Don't just *memorize* DSA codes.", bar-chart figure, contents list). Auto-scroll the screenshot inside the monitor.
 - Source HTML for exact look (optional, to build a live mini-version instead of an image): `reference/projects/algohub-editorial-home.html`
 
 ### App Dev → Circle
@@ -54,16 +54,22 @@ Anything marked **TODO** = Toji will fill in later. Render a clean placeholder.
 - Description: A private app for friend groups: create circles, share your live location only when you choose to, and plan hangouts together. Android-first, with a matching PWA so iPhone friends can join too.
 - Tags: `Android` `PWA` `Real-time` `Location` `Playful UI`
 - Live link: TODO
-- Mockup: **phone mockup(s)** showing the Circle screens from `public/projects/circle.png` (three screens: Home with ticket-stub circle cards, Circle detail, Profile with "Circle Pass"). Crop each screen into its own phone, or show 2–3 phones fanned out.
+- Mockup: **phone mockup(s)** showing the Circle screens from `public/projects/circle.webp` (three screens: Home with ticket-stub circle cards, Circle detail, Profile with "Circle Pass"). Crop each screen into its own phone, or show 2–3 phones fanned out.
 - Source HTML: `reference/projects/circle-app-ui.html`
 
 ### Motion Graphics → TODO
 
 Show 2 "Coming soon" cards.
 
-### Hackathons → TODO
+### Hackathons
 
-Show 2 "Coming soon" cards.
+Three event cards, each with a **prints** mockup (the real photos as instant prints that deal into a fan, a brass seal stamped on top, click to open full size). Photos live in `public/hackathons/` with all metadata (GPS) stripped; originals in `~/Desktop/Mushfiq/reference/`.
+
+1. **PSTU IT Carnival 2026** · `HACKATHON · 1ST RUNNER UP` · HelpGuru, built with Team Zen'in Clan · 1st runner up, 20,000 BDT prize · prints: runner-up board photo + hackathon certificate · seal: `৳20K`
+2. **NASA Space Apps Challenge 2026** · `HACKATHON · GLOBAL` · FireChronicle · Galactic Problem Solver certificate · print: the certificate · seal: `2026`
+3. **RUET CSE Fest 2k27** · `CAMPUS AMBASSADOR` · Campus Ambassador for GSTU · print: the announcement card · seal: `CA`
+
+Then the standard "More on the way" card.
 
 ## Timeline (`content/timeline.ts`)
 
@@ -71,12 +77,13 @@ Newest first. The giant year rolls from 2026 → 2025.
 
 | # | Year | Date | Title | Org / context | Bullets |
 |---|---|---|---|---|---|
-| 1 | 2026 | Dec 2026 | AETHERMIND Innovation Challenge | BRAC University Computer Club · Team Zen'in Clan | Built **FarmCare**, an AI crop-disease + weather advisory web app for Bengali farmers · Bangla-first, minimal UI farmers can actually use |
-| 2 | 2026 | Oct 2026 | NASA Space Apps Challenge | Global hackathon | Built **FireChronicle**: harmonizing MODIS & VIIRS satellite fire hot-spots, Bangladesh first |
-| 3 | 2026 | Sep 2026 | National Hackathon · IT Carnival 2026 | PSTU | Built **HelpGuru**, an emergency response & resource optimization platform: live dispatcher map, AI decision engine, real-time updates · Cleared the qualification round |
-| 4 | 2026 | 2026 | Building products | Independent | Launched **AlgoHub** (live) · Building **Circle** and **CSE-Sync**, the student & alumni directory for GSTU CSE |
-| 5 | 2026 | 2026 | Content creator | YouTube · Facebook · Instagram | Bangla + English talking-head reels with kinetic subtitles and motion graphics |
-| 6 | 2025 | TODO | Started B.Sc. in CSE | Gopalganj Science and Technology University | Competitive programming on Codeforces & CSES · TODO: add more |
+| 1 | 2026 | Dec 2026 | Campus Ambassador · RUET CSE Fest 2k27 | Rajshahi University of Engineering & Technology | Selected as the fest's campus ambassador at GSTU |
+| 2 | 2026 | Dec 2026 | AETHERMIND Innovation Challenge | BRAC University Computer Club · Team Zen'in Clan | Built **FarmCare**, an AI crop-disease + weather advisory web app for Bengali farmers · Bangla-first, minimal UI farmers can actually use |
+| 3 | 2026 | Nov 2026 | NASA Space Apps Challenge | Global hackathon | Built **FireChronicle**: harmonizing MODIS & VIIRS satellite fire hot-spots, Bangladesh first · Earned the **Galactic Problem Solver** certificate |
+| 4 | 2026 | Aug 2026 | National Hackathon · IT Carnival 2026 | PSTU · Team Zen'in Clan | Built **HelpGuru**, an emergency response & resource optimization platform: live dispatcher map, AI decision engine, real-time updates · **1st Runner Up**, with a 20,000 BDT prize |
+| 5 | 2026 | 2026 | Building products | Independent | Launched **AlgoHub** (live) · Building **Circle** and **CSE-Sync**, the student & alumni directory for GSTU CSE |
+| 6 | 2026 | 2026 | Content creator | YouTube · Facebook · Instagram | Bangla + English talking-head reels with kinetic subtitles and motion graphics |
+| 7 | 2025 | TODO | Started B.Sc. in CSE | Gopalganj Science and Technology University | Competitive programming on Codeforces & CSES · TODO: add more |
 
 ## CTA
 

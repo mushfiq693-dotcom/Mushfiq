@@ -74,54 +74,283 @@ html.scroll-locked { overflow: hidden; }
   margin-top: 32px;
 }
 
-/* the doorway */
+/* ---- the business card (BusinessCard) ---- */
 .cta__visual {
   position: relative;
   justify-self: center;
-  width: min(100%, 340px);
+  align-self: center;
+  width: min(100%, 400px);
+  padding: 28px 0 clamp(56px, 10vh, 120px);
 }
-.cta__door {
-  --frame-pad: 10px;
+.bcard-wrap {
+  container-type: inline-size; /* card type scales with the card */
+  perspective: 1100px;
+
+  /* colours follow the pull-cord (mixed by --tp, like the site tokens):
+     teal on both faces in the dark, cream on both in the light */
+  --bc-cream: color-mix(in oklab, var(--c-paper) 80%, var(--door-4));
+  --bc-cream-hi: color-mix(in oklab, var(--c-paper) 93%, var(--door-4));
+  --bc-teal: var(--door-2);
+  --bc-teal-deep: color-mix(in oklab, var(--door-2) 70%, black);
+  --bc-front-a: color-mix(in oklab, var(--bc-cream), var(--bc-teal-deep) calc(var(--tp) * 100%));
+  --bc-front-b: color-mix(in oklab, var(--bc-cream-hi), var(--bc-teal) calc(var(--tp) * 100%));
+  --bc-front-ink: color-mix(in oklab, var(--c-silt), #f2faf7 calc(var(--tp-text) * 100%));
+  --bc-back-a: color-mix(in oklab, var(--bc-cream), var(--bc-teal-deep) calc(var(--tp) * 100%));
+  --bc-back-b: color-mix(in oklab, var(--bc-cream-hi), var(--bc-teal) calc(var(--tp) * 100%));
+  --bc-back-ink: color-mix(in oklab, var(--c-silt), #f2faf7 calc(var(--tp-text) * 100%));
+}
+.bcard {
   position: relative;
-  overflow: hidden;
-  margin: 0;
-  aspect-ratio: 1 / 1.75;
-  border-radius: 999px 999px 0 0;
-  border: var(--frame-pad) solid color-mix(in oklab, var(--bg), black 38%);
-  border-bottom: 0;
-  box-shadow: 0 0 60px -10px rgb(255 214 140 / calc(0.1 + var(--tp) * 0.25));
+  aspect-ratio: 8 / 5;
+  transform-style: preserve-3d;
+  animation: bcard-sway 6s ease-in-out infinite;
 }
-.cta__light {
+/* held still while someone is reading or using it */
+.bcard:hover,
+.bcard:focus-within,
+.bcard[data-turned="true"] { animation-play-state: paused; }
+@keyframes bcard-sway {
+  0%, 100% { transform: rotateY(0deg) rotateX(0deg); }
+  50% { transform: rotateY(-7deg) rotateX(3deg); }
+}
+.bcard__flip {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 90% 70% at 50% 40%, #fff6df, #ffd48a 50%, #c27526 100%);
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.5, -0.25, 0.3, 1.25);
 }
-.cta__img {
+.bcard[data-turned="true"] .bcard__flip { transform: rotateY(180deg); }
+/* the faces sit 1px apart (front a hair forward, back a hair behind it) so the
+   browser never has to guess which one the pointer is on; the hidden one also
+   ignores the pointer entirely */
+.bcard__front { transform: translateZ(1px); }
+.bcard[data-turned="true"] .bcard__front,
+.bcard:not([data-turned="true"]) .bcard__back { pointer-events: none; }
+
+.bcard__face {
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 112%;
+  inset: 0;
+  overflow: hidden;
+  border: 2px solid var(--c-brass);
+  border-radius: clamp(12px, 4cqi, 16px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 30px 50px -22px var(--shadow-ink);
+}
+
+/* front: a mustard sun, the colour cutout on the right */
+.bcard__front {
+  background: linear-gradient(150deg, var(--bc-front-a), var(--bc-front-b));
+  color: var(--bc-front-ink);
+}
+.bcard__sun {
+  position: absolute;
+  right: -7.5cqi;
+  top: 7.5cqi;
+  width: 57.5cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c-mustard);
+}
+.bcard__img {
+  position: absolute;
+  right: -3.5cqi;
+  top: 5.5cqi;
+  width: 60cqi;
   max-width: none;
   height: auto;
-  transform: translateX(-50%);
 }
-/* lights off until the section scrolls in (GSAP fades this out) */
-.cta__dark {
+/* name and title top left; phone and "Turn over" bottom left */
+.bcard__id {
+  position: absolute;
+  left: 6cqi;
+  top: 5.5cqi;
+  display: grid;
+  max-width: 46cqi;
+}
+.bcard__name {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 7.5cqi, 30px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.bcard__title {
+  margin-top: 7px;
+  font-size: clamp(11.5px, 3.4cqi, 13.5px);
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0.9;
+}
+.bcard__phone {
+  position: absolute;
+  left: 6cqi;
+  bottom: calc(5.5cqi + 38px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: clamp(13px, 3.9cqi, 15.5px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.bcard__icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+/* the button covers the whole front; its chip sits beside the handle */
+.bcard__turn {
   position: absolute;
   inset: 0;
-  background: var(--c-void);
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
-.cta__spill {
+.bcard__turn:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: inherit; }
+.bcard__chip {
   position: absolute;
-  top: 100%;
-  left: -20%;
-  right: -20%;
-  height: 80px;
-  background: radial-gradient(ellipse 50% 100% at 50% 0%, rgb(255 214 140 / calc(0.12 + var(--tp) * 0.16)), transparent 70%);
-  pointer-events: none;
+  left: calc(6cqi - 2px);
+  bottom: 5.5cqi;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s ease;
 }
-/* no JS: show the lit doorway */
-html:not(.js) .cta__dark { opacity: 0; }
+.bcard__turn:hover .bcard__chip { background: color-mix(in oklab, currentColor 12%, transparent); }
+.bcard__chip svg,
+.bcard__back-btn svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* back: the email, a call link and the stack */
+.bcard__back {
+  display: flex;
+  flex-direction: column;
+  padding: 6cqi 6cqi 5cqi;
+  background: linear-gradient(150deg, var(--bc-back-a), var(--bc-back-b));
+  color: var(--bc-back-ink);
+  transform: rotateY(180deg) translateZ(1px);
+}
+.bcard__full {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 5.5cqi, 22px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.bcard__line {
+  margin-top: 6px;
+  color: color-mix(in oklab, currentColor 78%, transparent);
+  font-size: clamp(12px, 3.4cqi, 13.5px);
+  line-height: 1.4;
+}
+.bcard__mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: auto;
+}
+.bcard__mail a {
+  color: inherit;
+  font-size: clamp(14px, 4.25cqi, 17px);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--c-mustard);
+}
+.bcard__mail a:hover { border-bottom-color: currentColor; }
+.bcard__tel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+.bcard__tel a {
+  color: inherit;
+  font-size: clamp(13px, 3.75cqi, 15px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklab, currentColor 40%, transparent);
+}
+.bcard__tel a:hover { border-bottom-color: currentColor; }
+.bcard__copy,
+.bcard__back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.bcard__copy:hover,
+.bcard__back-btn:hover { background: color-mix(in oklab, currentColor 10%, transparent); }
+.bcard__copy:focus-visible,
+.bcard__back-btn:focus-visible,
+.bcard__mail a:focus-visible,
+.bcard__tel a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.bcard__foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4cqi;
+}
+/* one row only: a tag that would wrap onto a second line is left off */
+.bcard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  height: 24px;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bcard__tags li {
+  padding: 3px 10px;
+  line-height: 18px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, currentColor 10%, transparent);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.bcard__back-btn { flex: none; margin-left: -2px; }
+/* small cards: the stack tags make room for the phone number */
+@container (max-width: 359px) {
+  .bcard__tags { display: none; }
+}
+.bcard__status {
+  min-height: 1.5em;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
 
 /* ---- footer ---- */
 .footer {
@@ -194,9 +423,15 @@ html:not(.js) .cta__dark { opacity: 0; }
   background: var(--accent);
   color: var(--on-accent);
 }
+/* the closing line, in the body face at normal weight */
 .footer__credit {
-  margin-top: 20px;
-  font-size: 12.5px;
+  max-width: 60ch;
+  margin-top: 22px;
+  color: var(--ink);
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 400;
+  line-height: 1.5;
+  text-wrap: balance;
 }
 
 /* ---- ability card (modal) ---- */
@@ -389,7 +624,7 @@ html:not(.js) .cta__dark { opacity: 0; }
 @media (max-width: 860px) {
   .cta { grid-template-columns: 1fr; align-items: start; gap: 8px; }
   .cta__text-col { padding-bottom: 32px; }
-  .cta__visual { width: min(62vw, 280px); }
+  .cta__visual { width: min(100%, 380px); padding-bottom: 56px; }
   .footer__email { margin-left: 0; }
 }
 @media (max-width: 480px) {
@@ -398,5 +633,7 @@ html:not(.js) .cta__dark { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .cta__live::after { animation: none; }
+  .bcard { animation: none; }
+  .bcard__flip { transition: none; }
   .ability__close { transition: none; }
 }
