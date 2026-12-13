@@ -34,8 +34,8 @@ RewriteRule ^(.+)$ $1.html [L]
   <FilesMatch "\.(html|txt|xml)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  # images and icons: a month
-  <FilesMatch "\.(webp|jpe?g|png|svg|ico)$">
+  # images, icons and reels: a month
+  <FilesMatch "\.(webp|jpe?g|png|svg|ico|mp4)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
