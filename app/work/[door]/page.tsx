@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { doors, getDoor } from "@/content/doors";
-import { getProjectsForDoor } from "@/content/projects";
-import { Room } from "@/components/room/Room";
+import { DoorRoom } from "@/components/room/DoorRoom";
 
 type Params = { params: Promise<{ door: string }> };
 
@@ -30,5 +29,5 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function RoomPage({ params }: Params) {
   const door = getDoor((await params).door);
   if (!door) notFound();
-  return <Room door={door} projects={getProjectsForDoor(door.id)} />;
+  return <DoorRoom door={door} />;
 }

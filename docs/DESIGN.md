@@ -74,6 +74,12 @@ Use the View Transitions API if available, else a GSAP overlay. The back action 
 - Cards slide up and stack as you scroll (each new card scales the previous one down slightly, sticky stacking).
 - `← Back to the doors` pill fixed bottom-left.
 
+**The Motion Graphics room: "Halo Helix"** (`components/motion/`, `styles/motion.css`)
+- Always dusk, whatever the site theme: ink sky, an orange sun that rises as you scroll, a soft halo, lilac haze. Type is the reels' own (Archivo Expanded, Fraunces italic, Martian Mono). The pull-cord is hidden here.
+- A loader counts 000 → 100, then stills from the reels spiral into a helix. Scrolling, dragging or ← / → winds it one card at a time; the front card grows and the panel names its reel.
+- One orange-framed card per reel plays a silent loop. Any card, or `Play`, opens the reel full size with sound.
+- Phones: helix on top, panel below. Reduced motion: no helix, just the reels laid out.
+
 ## Beat 4 — My Story (rewind timeline)
 
 Pinned section (frames 16–24).

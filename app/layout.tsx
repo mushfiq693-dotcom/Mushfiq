@@ -11,6 +11,7 @@ import "./globals.css";
 import "@/styles/site.css";
 import "@/styles/doors.css";
 import "@/styles/room.css";
+import "@/styles/motion.css";
 import "@/styles/story.css";
 import "@/styles/cta.css";
 

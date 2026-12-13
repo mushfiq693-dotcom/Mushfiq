@@ -82,8 +82,8 @@ RewriteRule ^(.+)$ $1.html [L]
   <FilesMatch "\\.(html|txt|xml)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  # images and icons: a month
-  <FilesMatch "\\.(webp|jpe?g|png|svg|ico)$">
+  # images, icons and reels: a month
+  <FilesMatch "\\.(webp|jpe?g|png|svg|ico|mp4)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
@@ -112,7 +112,7 @@ const ht = fs.readFileSync(path.join(dest, ".htaccess"), "utf8");
 for (const must of ['<FilesMatch "^\\.">', '<FilesMatch "\\.(html|txt|xml)$">', "RewriteRule ^(.+)$ $1.html [L]", 'RewriteRule "(^|/)\\.(?!well-known/)" - [F,L]']) {
   if (!ht.includes(must)) problems.push(`.htaccess is missing: ${must}`);
 }
-for (const page of ["index.html", "404.html", "sitemap.xml", "robots.txt", "work/web-dev.html", "work/hackathons.html"]) {
+for (const page of ["index.html", "404.html", "sitemap.xml", "robots.txt", "work/web-dev.html", "work/hackathons.html", "work/motion.html"]) {
   if (!fs.existsSync(path.join(dest, page))) problems.push(`missing ${page}`);
 }
 

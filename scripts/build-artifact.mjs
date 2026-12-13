@@ -26,7 +26,7 @@ const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
 const statics = new Set([...html.matchAll(/\/__artifact__\/_next\/(static\/[\w./[\]-]+?\.(?:js|css))/g)].map((m) => m[1]));
 const files = ["index.html", "icon.svg", ...[...statics].map((f) => `_next/${f}`)];
 // public/ folders the page uses (add a folder here when public/ gets a new one)
-const PUBLIC_DIRS = ["images", "projects", "hackathons"];
+const PUBLIC_DIRS = ["images", "projects", "hackathons", "motion"];
 const dirsRe = PUBLIC_DIRS.join("|");
 for (const dir of PUBLIC_DIRS) {
   for (const f of fs.readdirSync(path.join(out, dir))) files.push(`${dir}/${f}`);

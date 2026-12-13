@@ -57,9 +57,12 @@ Anything marked **TODO** = Toji will fill in later. Render a clean placeholder.
 - Mockup: **phone mockup(s)** showing the Circle screens from `public/projects/circle.webp` (three screens: Home with ticket-stub circle cards, Circle detail, Profile with "Circle Pass"). Crop each screen into its own phone, or show 2–3 phones fanned out.
 - Source HTML: `reference/projects/circle-app-ui.html`
 
-### Motion Graphics → TODO
+### Motion Graphics
 
-Show 2 "Coming soon" cards.
+Its own room (the reel helix, see DESIGN.md → Beat 3), with copy and reels in `content/reels.ts` and files in `public/motion/`.
+
+1. **Multi-skill intro reel** · 52 s · 1080×1080 · 2026
+2. **Motion designer intro reel** · 31 s · 1080×1080 · 2026 (TODO: only a silent 540p copy is in the repo)
 
 ### Hackathons
 

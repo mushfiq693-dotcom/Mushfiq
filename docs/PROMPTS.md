@@ -91,4 +91,4 @@ Add this project to the [motion / hackathons] door in content/projects.ts:
 name: ..., label: ..., subtitle: ..., description: ..., tags: [...], link: ..., screenshot: public/projects/xxx.png, mockup: monitor | phone | video
 ```
 
-For Motion Graphics, a `video` mockup type (muted autoplay loop inside a phone frame) works best. Ask Claude Code to add it when you get there.
+For Motion Graphics, add the reel to `content/reels.ts` instead (the top of that file lists what each reel needs). The helix grows by itself.

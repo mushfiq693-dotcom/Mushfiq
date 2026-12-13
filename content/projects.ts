@@ -85,7 +85,7 @@ export const projects: Project[] = [
       { src: "/projects/circle-profile.webp", alt: "Circle profile screen with a Circle Pass and appearance settings" },
     ],
   },
-  // Motion Graphics → TODO (rooms show Coming soon cards)
+  // Motion Graphics has its own room: its reels live in content/reels.ts
 
   // ---- Hackathons (photos in /public/hackathons/, metadata stripped) ----
   {

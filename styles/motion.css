@@ -1,0 +1,419 @@
+/* ================= the motion room (/work/motion): Halo Helix =================
+ * Always dusk, whatever the site theme: ink sky, an orange sun rising behind
+ * a helix of reel frames, lilac haze. Colours and type are the reels' own.
+ */
+.mroom {
+  --m-ink: #0c0c10;
+  --m-cream: #efe9df;
+  --m-orange: #ff5a1f;
+  --m-lilac: #c6b6ff;
+  --m-wide: var(--font-reel-wide), system-ui, sans-serif;
+  --m-serif: var(--font-reel-serif), Georgia, serif;
+  --m-mono: var(--font-reel-mono), ui-monospace, monospace;
+  /* where the helix stands; the sun and halo sit behind it */
+  --hx: 64%;
+  --hy: 50%;
+
+  position: relative;
+  background: var(--m-ink);
+  color: var(--m-cream);
+  font-family: var(--m-mono);
+  line-height: 1.55;
+}
+
+/* The bar, menu and back pill join the dusk. --muted and --line are built on
+   :root, so they have to be built again from the new colours. */
+html:has(.mroom) { background: #0c0c10; }
+body:has(.mroom) .nav,
+.mroom .room__back {
+  --bg: #0c0c10;
+  --surface: #1a1a20;
+  --ink: #efe9df;
+  --muted: color-mix(in oklab, #efe9df 70%, #0c0c10);
+  --line: rgb(239 233 223 / 0.18);
+  --accent: #c6b6ff;
+}
+body:has(.mroom) .nav {
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  color-scheme: dark;
+}
+/* the lights are the sun here: nothing for the cord to switch */
+body:has(.mroom) .cord { display: none; }
+.mroom .room__back { font-family: var(--font-body); }
+
+/* ---- stage ---- */
+.mroom__run { position: relative; height: 420vh; }
+.mroom__stage {
+  --side: 320px; /* card layout size, set from the script (SHARP = 1.6× what you see) */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1200px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.mroom__stage[data-dragging] { cursor: grabbing; }
+.mroom__stage[data-dragging] .helix-card { pointer-events: none; }
+
+/* The sky is taller than the stage and slides up as the helix winds, so the
+   sun rises without repainting the gradient. 112svh down = just out of sight. */
+.mroom__sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 130svh;
+  background: radial-gradient(
+    120vw 70svh at var(--hx) 112svh,
+    #ff5a1f 0%,
+    #c2462a 18%,
+    #5b2a48 40%,
+    #1d1424 62%,
+    #0c0c10 85%
+  );
+  will-change: transform;
+}
+.mroom__haze {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 40% at 20% 20%, rgb(198 182 255 / 0.16), transparent 70%),
+    radial-gradient(50% 35% at 85% 30%, rgb(198 182 255 / 0.1), transparent 70%);
+}
+.mroom__halo {
+  position: absolute;
+  left: var(--hx);
+  top: var(--hy);
+  width: min(70vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    transparent 62%,
+    rgb(255 138 80 / 0.16) 72%,
+    rgb(198 182 255 / 0.08) 82%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 1.2s;
+  pointer-events: none;
+}
+.mroom__stage[data-ready] .mroom__halo { opacity: 1; }
+
+/* ---- helix ---- */
+.mroom__world {
+  position: absolute;
+  left: var(--hx);
+  top: var(--hy);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.helix-card {
+  position: absolute;
+  left: calc(var(--side) / -2);
+  top: calc(var(--side) / -2);
+  width: var(--side);
+  height: var(--side);
+  padding: 0;
+  overflow: hidden;
+  border: 5px solid rgb(239 233 223 / 0.9);
+  border-radius: 22px;
+  background: #1a1a20;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0; /* the script brings them in once everything has loaded */
+  box-shadow: 0 29px 70px rgb(0 0 0 / 0.5);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+.helix-card--video {
+  border-color: var(--m-orange);
+  box-shadow:
+    0 0 0 1.6px rgb(255 90 31 / 0.4),
+    0 29px 80px rgb(255 90 31 / 0.35);
+}
+.helix-card img,
+.helix-card video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.helix-card__tag {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 13px;
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: rgb(12 12 16 / 0.82);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+}
+.play-icon {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.75em;
+  fill: currentColor;
+}
+
+/* ---- corners: byline and loader, under the nav ---- */
+.mroom__byline,
+.mroom__pct {
+  position: absolute;
+  top: calc(var(--nav-h) + 16px);
+  z-index: 3;
+  pointer-events: none;
+}
+.mroom__byline {
+  left: var(--pad-x);
+  font-family: var(--m-serif);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+}
+.mroom__pct {
+  right: var(--pad-x);
+  font-family: var(--m-wide);
+  font-size: clamp(44px, 9vw, 104px);
+  font-stretch: 125%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  line-height: 0.85;
+  transition: opacity 0.6s;
+}
+.mroom__pct small {
+  margin-left: 4px;
+  font-family: var(--m-mono);
+  font-size: 13px;
+  font-weight: 500;
+  vertical-align: top;
+}
+.mroom__stage[data-ready] .mroom__pct { opacity: 0; }
+
+/* ---- panel ---- */
+.mroom__panel {
+  position: absolute;
+  z-index: 4;
+  left: var(--pad-x);
+  top: 50%;
+  width: min(40vw, 460px);
+  transform: translateY(-50%);
+}
+.mroom__title {
+  margin: 0 0 18px;
+  font-family: var(--m-wide);
+  font-size: clamp(40px, 6vw, 84px);
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.mroom__title:focus { outline: none; }
+.mroom__title span {
+  display: block;
+  color: var(--m-lilac);
+  font-family: var(--m-serif);
+  font-size: 0.7em;
+  font-stretch: normal;
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+}
+.mroom__info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid rgb(239 233 223 / 0.14);
+  border-radius: 18px;
+  background: rgb(12 12 16 / 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.mroom__now { min-width: 0; }
+.mroom__now b {
+  display: block;
+  font-family: var(--m-wide);
+  font-size: 16px;
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.mroom__now span { font-size: 12px; opacity: 0.75; }
+.mroom__play {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--m-orange);
+  color: var(--m-ink);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.mroom__play:hover { background: #ff7a48; }
+.mroom__play:focus-visible,
+.mroom__reel:focus-visible { outline: 3px solid var(--m-lilac); outline-offset: 2px; }
+.mroom__bar {
+  height: 3px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(239 233 223 / 0.18);
+}
+.mroom__bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--m-orange), var(--m-lilac));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.mroom__hint { margin-top: 10px; font-size: 12px; opacity: 0.8; }
+
+/* ---- reduced motion: the reels, laid out ---- */
+.mroom__still {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 8vh) var(--pad-x) 120px;
+  overflow: hidden;
+  animation: room-fade 0.3s ease both;
+}
+.mroom__still > :not(.mroom__sky) { position: relative; }
+.mroom__still .mroom__sky { top: auto; bottom: 0; will-change: auto; }
+.mroom__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 380px));
+  gap: 28px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mroom__reel {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid var(--m-orange);
+  border-radius: 14px;
+  background: #1a1a20;
+  color: var(--m-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.mroom__reel img { display: block; width: 100%; height: auto; }
+.mroom__reel b {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 30px;
+  background: var(--m-orange);
+  font-weight: 500;
+}
+
+/* ---- player ---- */
+.reel-view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px 16px;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgb(8 8 10 / 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--m-cream);
+}
+.reel-view[open] {
+  display: grid;
+  place-content: center;
+  animation: viewer-fade 0.25s ease both;
+}
+.reel-view::backdrop { background: transparent; }
+.reel-view__in {
+  position: relative;
+  width: min(calc(100vw - 32px), 78svh * var(--ar), 760px * max(1, var(--ar)));
+  animation: viewer-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+.reel-view__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  border-radius: 16px;
+  background: #000;
+}
+.reel-view__cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 4px 0;
+  font-size: 13px;
+}
+.reel-view__cap b {
+  font-family: var(--m-wide);
+  font-size: 15px;
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.reel-view__close {
+  position: absolute;
+  top: -14px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--m-cream);
+  color: var(--m-ink);
+  cursor: pointer;
+}
+.reel-view__close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.reel-view__close:focus-visible { outline: 3px solid var(--m-lilac); outline-offset: 2px; }
+
+/* ---- small screens: helix on top, panel at the bottom, above the back pill ---- */
+@media (max-width: 760px) {
+  .mroom { --hx: 50%; --hy: 38%; }
+  .mroom__panel { top: auto; right: var(--pad-x); bottom: 78px; width: auto; transform: none; }
+  .mroom__title { margin-bottom: 12px; font-size: 34px; }
+  .mroom__byline { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-view__in { animation: none; }
+  .mroom__play { transition: none; }
+}
