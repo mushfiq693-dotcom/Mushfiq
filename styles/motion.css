@@ -1,45 +1,19 @@
-/* ================= the motion room (/work/motion): Halo Helix =================
- * Always dusk, whatever the site theme: ink sky, an orange sun rising behind
- * a helix of reel frames, lilac haze. Colours and type are the reels' own.
+/* ================= the motion room (/work/motion): the reel helix =================
+ * The site's own palette and type, light and dark: a lamp in the door's
+ * oxblood and mustard rises behind a helix of frames from the reels.
  */
 .mroom {
-  --m-ink: #0c0c10;
-  --m-cream: #efe9df;
-  --m-orange: #ff5a1f;
-  --m-lilac: #c6b6ff;
-  --m-wide: var(--font-reel-wide), system-ui, sans-serif;
-  --m-serif: var(--font-reel-serif), Georgia, serif;
-  --m-mono: var(--font-reel-mono), ui-monospace, monospace;
-  /* where the helix stands; the sun and halo sit behind it */
+  /* where the helix stands; the lamp and halo sit behind it */
   --hx: 64%;
   --hy: 50%;
+  /* lamplight: mustard warmed with the door colour (mustard alone goes olive over the green) */
+  --lamp: color-mix(in oklab, var(--accent) 62%, var(--door));
 
   position: relative;
-  background: var(--m-ink);
-  color: var(--m-cream);
-  font-family: var(--m-mono);
+  background: var(--bg);
+  color: var(--ink);
   line-height: 1.55;
 }
-
-/* The bar, menu and back pill join the dusk. --muted and --line are built on
-   :root, so they have to be built again from the new colours. */
-html:has(.mroom) { background: #0c0c10; }
-body:has(.mroom) .nav,
-.mroom .room__back {
-  --bg: #0c0c10;
-  --surface: #1a1a20;
-  --ink: #efe9df;
-  --muted: color-mix(in oklab, #efe9df 70%, #0c0c10);
-  --line: rgb(239 233 223 / 0.18);
-  --accent: #c6b6ff;
-}
-body:has(.mroom) .nav {
-  background: color-mix(in srgb, var(--bg) 55%, transparent);
-  color-scheme: dark;
-}
-/* the lights are the sun here: nothing for the cord to switch */
-body:has(.mroom) .cord { display: none; }
-.mroom .room__back { font-family: var(--font-body); }
 
 /* ---- stage ---- */
 .mroom__run { position: relative; height: 420vh; }
@@ -59,28 +33,30 @@ body:has(.mroom) .cord { display: none; }
 .mroom__stage[data-dragging] { cursor: grabbing; }
 .mroom__stage[data-dragging] .helix-card { pointer-events: none; }
 
-/* The sky is taller than the stage and slides up as the helix winds, so the
-   sun rises without repainting the gradient. 112svh down = just out of sight. */
+/* The glow is taller than the stage and slides up as the helix winds, so the
+   lamp rises without repainting the gradient. 112svh down = just out of sight. */
 .mroom__sky {
   position: absolute;
   inset: 0 0 auto;
   height: 130svh;
   background: radial-gradient(
-    120vw 70svh at var(--hx) 112svh,
-    #ff5a1f 0%,
-    #c2462a 18%,
-    #5b2a48 40%,
-    #1d1424 62%,
-    #0c0c10 85%
+    100vw 68svh at var(--hx) 112svh,
+    color-mix(in oklab, var(--lamp) calc(40% + var(--tp) * 35%), transparent) 0%,
+    color-mix(in oklab, var(--door) calc(24% + var(--tp) * 40%), transparent) 34%,
+    color-mix(in oklab, var(--door) calc(8% + var(--tp) * 16%), transparent) 64%,
+    transparent 100%
   );
   will-change: transform;
 }
+/* the same soft door-coloured light the other rooms have */
 .mroom__haze {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(60% 40% at 20% 20%, rgb(198 182 255 / 0.16), transparent 70%),
-    radial-gradient(50% 35% at 85% 30%, rgb(198 182 255 / 0.1), transparent 70%);
+  background: radial-gradient(
+    ellipse 60% 56% at 18% 0%,
+    color-mix(in oklab, var(--door) calc(10% + var(--tp) * 22%), transparent),
+    transparent 70%
+  );
 }
 .mroom__halo {
   position: absolute;
@@ -92,8 +68,8 @@ body:has(.mroom) .cord { display: none; }
   background: radial-gradient(
     closest-side,
     transparent 62%,
-    rgb(255 138 80 / 0.16) 72%,
-    rgb(198 182 255 / 0.08) 82%,
+    color-mix(in oklab, var(--lamp) 26%, transparent) 72%,
+    color-mix(in oklab, var(--lamp) 10%, transparent) 82%,
     transparent 100%
   );
   opacity: 0;
@@ -120,23 +96,23 @@ body:has(.mroom) .cord { display: none; }
   height: var(--side);
   padding: 0;
   overflow: hidden;
-  border: 5px solid rgb(239 233 223 / 0.9);
+  border: 5px solid var(--c-paper);
   border-radius: 22px;
-  background: #1a1a20;
+  background: var(--c-monsoon-surface);
   color: inherit;
   font: inherit;
   cursor: pointer;
   opacity: 0; /* the script brings them in once everything has loaded */
-  box-shadow: 0 29px 70px rgb(0 0 0 / 0.5);
+  box-shadow: 0 29px 70px -10px var(--shadow-ink);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: transform;
 }
 .helix-card--video {
-  border-color: var(--m-orange);
+  border-color: var(--accent);
   box-shadow:
-    0 0 0 1.6px rgb(255 90 31 / 0.4),
-    0 29px 80px rgb(255 90 31 / 0.35);
+    0 29px 70px -10px var(--shadow-ink),
+    0 0 70px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 .helix-card img,
 .helix-card video {
@@ -153,9 +129,10 @@ body:has(.mroom) .cord { display: none; }
   bottom: 13px;
   padding: 10px 13px;
   border-radius: 13px;
-  background: rgb(12 12 16 / 0.82);
-  font-size: 17px;
-  font-weight: 500;
+  background: rgb(14 31 29 / 0.86);
+  color: var(--c-foam);
+  font-size: 18px;
+  font-weight: 600;
   line-height: 1.3;
   text-align: left;
 }
@@ -176,27 +153,27 @@ body:has(.mroom) .cord { display: none; }
 }
 .mroom__byline {
   left: var(--pad-x);
-  font-family: var(--m-serif);
-  font-size: 22px;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
 }
 .mroom__pct {
-  right: var(--pad-x);
-  font-family: var(--m-wide);
-  font-size: clamp(44px, 9vw, 104px);
-  font-stretch: 125%;
+  right: calc(var(--pad-x) + var(--cord-space)); /* clear of the pull-cord */
+  font-family: var(--font-display);
+  font-size: clamp(52px, 9vw, 120px);
   font-variant-numeric: tabular-nums;
-  font-weight: 900;
+  font-weight: 800;
+  letter-spacing: -0.05em;
   line-height: 0.85;
   transition: opacity 0.6s;
 }
 .mroom__pct small {
-  margin-left: 4px;
-  font-family: var(--m-mono);
-  font-size: 13px;
-  font-weight: 500;
+  margin-left: 6px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
   vertical-align: top;
 }
 .mroom__stage[data-ready] .mroom__pct { opacity: 0; }
@@ -211,25 +188,19 @@ body:has(.mroom) .cord { display: none; }
   transform: translateY(-50%);
 }
 .mroom__title {
-  margin: 0 0 18px;
-  font-family: var(--m-wide);
-  font-size: clamp(40px, 6vw, 84px);
-  font-stretch: 125%;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 0.92;
-  text-transform: uppercase;
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7.4vw, 104px);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-track);
+  line-height: 0.95;
 }
 .mroom__title:focus { outline: none; }
 .mroom__title span {
   display: block;
-  color: var(--m-lilac);
-  font-family: var(--m-serif);
-  font-size: 0.7em;
-  font-stretch: normal;
-  font-style: italic;
-  font-weight: 500;
-  text-transform: none;
+  margin-top: 0.08em;
+  color: var(--muted);
+  font-size: 0.6em;
 }
 .mroom__info {
   display: flex;
@@ -237,59 +208,62 @@ body:has(.mroom) .cord { display: none; }
   justify-content: space-between;
   gap: 14px;
   padding: 16px 18px;
-  border: 1px solid rgb(239 233 223 / 0.14);
-  border-radius: 18px;
-  background: rgb(12 12 16 / 0.55);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 .mroom__now { min-width: 0; }
 .mroom__now b {
   display: block;
-  font-family: var(--m-wide);
-  font-size: 16px;
-  font-stretch: 125%;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: var(--display-weight);
+  letter-spacing: -0.02em;
   line-height: 1.2;
-  text-transform: uppercase;
 }
-.mroom__now span { font-size: 12px; opacity: 0.75; }
+.mroom__now span { color: var(--muted); font-size: 13.5px; }
 .mroom__play {
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 12px 18px;
+  padding: 12px 20px;
   border: 0;
-  border-radius: 30px;
-  background: var(--m-orange);
-  color: var(--m-ink);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.mroom__play:hover { background: #ff7a48; }
+.mroom__play:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--accent) 80%, black);
+}
 .mroom__play:focus-visible,
-.mroom__reel:focus-visible { outline: 3px solid var(--m-lilac); outline-offset: 2px; }
+.mroom__reel:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .mroom__bar {
   height: 3px;
   margin-top: 16px;
   overflow: hidden;
   border-radius: 2px;
-  background: rgb(239 233 223 / 0.18);
+  background: var(--line);
 }
 .mroom__bar i {
   display: block;
   height: 100%;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--m-orange), var(--m-lilac));
+  background: var(--gold);
   transform: scaleX(0);
   transform-origin: 0 50%;
 }
-.mroom__hint { margin-top: 10px; font-size: 12px; opacity: 0.8; }
+.mroom__hint { margin-top: 12px; color: var(--muted); font-size: 13.5px; }
 
 /* ---- reduced motion: the reels, laid out ---- */
 .mroom__still {
@@ -316,10 +290,10 @@ body:has(.mroom) .cord { display: none; }
   margin-bottom: 14px;
   padding: 0;
   overflow: hidden;
-  border: 3px solid var(--m-orange);
+  border: 3px solid var(--accent);
   border-radius: 14px;
-  background: #1a1a20;
-  color: var(--m-ink);
+  background: var(--c-monsoon-surface);
+  color: var(--on-accent);
   font: inherit;
   cursor: pointer;
 }
@@ -332,9 +306,10 @@ body:has(.mroom) .cord { display: none; }
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border-radius: 30px;
-  background: var(--m-orange);
-  font-weight: 500;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 /* ---- player ---- */
@@ -350,10 +325,10 @@ body:has(.mroom) .cord { display: none; }
   border: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: rgb(8 8 10 / 0.86);
+  background: rgb(4 10 9 / 0.86);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  color: var(--m-cream);
+  color: var(--c-foam);
 }
 .reel-view[open] {
   display: grid;
@@ -382,11 +357,10 @@ body:has(.mroom) .cord { display: none; }
   font-size: 13px;
 }
 .reel-view__cap b {
-  font-family: var(--m-wide);
-  font-size: 15px;
-  font-stretch: 125%;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: var(--display-weight);
+  letter-spacing: -0.02em;
 }
 .reel-view__close {
   position: absolute;
@@ -398,19 +372,18 @@ body:has(.mroom) .cord { display: none; }
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: var(--m-cream);
-  color: var(--m-ink);
+  background: var(--c-paper);
+  color: var(--c-silt);
   cursor: pointer;
 }
 .reel-view__close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.reel-view__close:focus-visible { outline: 3px solid var(--m-lilac); outline-offset: 2px; }
+.reel-view__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* ---- small screens: helix on top, panel at the bottom, above the back pill ---- */
 @media (max-width: 760px) {
   .mroom { --hx: 50%; --hy: 38%; }
   .mroom__panel { top: auto; right: var(--pad-x); bottom: 78px; width: auto; transform: none; }
-  .mroom__title { margin-bottom: 12px; font-size: 34px; }
-  .mroom__byline { font-size: 17px; }
+  .mroom__title { margin-bottom: 14px; font-size: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

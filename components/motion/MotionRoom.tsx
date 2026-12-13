@@ -7,7 +7,6 @@ import { site } from "@/content/site";
 import { usePageTransition } from "@/components/providers/PageTransition";
 import { gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import { reelFonts } from "./fonts";
 import { ReelViewer } from "./ReelViewer";
 
 type HelixCard = { reel: number; img?: string };
@@ -53,7 +52,7 @@ const outExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 /**
  * The Motion Graphics room (/work/motion): a helix of frames from the reels,
- * rising out of a dusk sun. A loader counts to 100, the frames spiral in,
+ * with a lamp rising behind it. A loader counts to 100, the frames spiral in,
  * then scrolling or dragging winds the helix one card at a time.
  * With reduced motion there is no helix: the reels are simply laid out.
  */
@@ -76,7 +75,7 @@ export function MotionRoom({ door }: { door: Door }) {
   );
 
   return (
-    <main className={`mroom ${reelFonts}`}>
+    <main className="mroom" style={{ "--door": `var(--door-${door.order})` } as React.CSSProperties}>
       {reduced ? (
         <div className="mroom__still">
           <span className="mroom__sky" aria-hidden="true" />
@@ -257,7 +256,7 @@ function Helix({ title, front, onFront, onPlay, paused }: HelixProps) {
       if (key !== drawn) {
         drawn = key;
         const t = f / LAST;
-        // the dusk sun rises behind the helix as it winds
+        // the lamp rises behind the helix as it winds
         sunRef.current!.style.transform = `translateY(${-16 * inOut(t)}svh)`;
         barRef.current!.style.transform = `scaleX(${t})`;
 
@@ -269,7 +268,8 @@ function Helix({ title, front, onFront, onPlay, paused }: HelixProps) {
           const y = i * side * 0.3 + (1 - k) * (i % 2 ? 300 : -300);
           const z = side * 1.25 * lerp(2.4, 1, k) + focus * 40;
           const scale = (lerp(0.4, 1, k) * (1 + 0.28 * inOut(focus))) / SHARP;
-          const opacity = away < 9 ? clamp(k * 2) * (1 - Math.max(0, away - 5) / 4) : 0;
+          // past 7 a card has come full circle and would show as a sliver, edge-on
+          const opacity = away < 7 ? clamp(k * 2) : 0;
           card.style.transform = `translateY(${y}px) rotateY(${angle}deg) translateZ(${z}px) scale(${scale})`;
           card.style.opacity = String(opacity);
           card.style.visibility = opacity < 0.02 ? "hidden" : "visible";
