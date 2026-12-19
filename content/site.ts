@@ -41,7 +41,7 @@ export const site = {
   roles: [
     "CSE Undergrad",
     "Full Stack Developer",
-    "Product Builder",
+    "Motion Designer",
     "Hackathon Enthusiast",
     "Content Creator",
   ],

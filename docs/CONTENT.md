@@ -16,7 +16,7 @@ Anything marked **TODO** = Toji will fill in later. Render a clean placeholder.
 
 1. CSE Undergrad
 2. Full Stack Developer
-3. Product Builder
+3. Motion Designer
 4. Hackathon Enthusiast
 5. Content Creator
 
@@ -62,7 +62,9 @@ Anything marked **TODO** = Toji will fill in later. Render a clean placeholder.
 Its own room (the reel helix, see DESIGN.md → Beat 3), with copy and reels in `content/reels.ts` and files in `public/motion/`.
 
 1. **Multi-skill intro reel** · 52 s · 1080×1080 · 2026
-2. **Motion designer intro reel** · 31 s · 1080×1080 · 2026 (TODO: only a silent 540p copy is in the repo)
+2. **Fiverr intro** · 49 s · 1920×1080 · 2026
+3. **Circle concept promo** · 25 s · 1920×1080 · 2026
+4. **Motion designer intro reel** · 31 s · 1080×1080 · 2026 (TODO: only a silent 540p copy is in the repo)
 
 ### Hackathons
 

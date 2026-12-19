@@ -12,8 +12,8 @@ import { ReelViewer } from "./ReelViewer";
 type HelixCard = { reel: number; img?: string };
 
 /**
- * One card per still, taken from each reel in turn, with each reel's playing
- * card spread evenly between them (two reels → opposite ends of the wind).
+ * One card per still, taken from each reel in turn, plus a playing card per
+ * reel: the first two open the helix, the others are spread evenly along it.
  */
 function buildCards(): HelixCard[] {
   const stills: HelixCard[] = [];
@@ -22,7 +22,7 @@ function buildCards(): HelixCard[] {
     reels.forEach((r, reel) => r.frames[i] && stills.push({ reel, img: r.frames[i] }));
   }
   const total = stills.length + reels.length;
-  const videoAt = new Map(reels.map((_, r) => [Math.floor((r * total) / reels.length), r]));
+  const videoAt = new Map(reels.map((_, r) => [r < 2 ? r : Math.floor(((r - 1) * total) / (reels.length - 1)), r]));
   let k = 0;
   return Array.from({ length: total }, (_, i) => {
     const reel = videoAt.get(i);
@@ -34,6 +34,7 @@ const CARDS = buildCards();
 const LAST = CARDS.length - 1;
 
 const STEP = 34; // degrees between neighbouring cards
+const SCROLL = 11; // vh of scrolling per card, however many there are
 const LOADER_MIN = 1200; // ms: the count to 100 never takes less
 const LOADER_MAX = 5000; // ms: slow network, start anyway
 const INTRO = 1900; // ms for the frames to spiral in
@@ -281,10 +282,15 @@ function Helix({ title, front, onFront, onPlay, paused }: HelixProps) {
         }
       }
 
-      // only decode the videos someone can see
+      // Only the video nearest the front plays: two at once halve the frame
+      // rate. The others hold their picture until they come round.
+      let live = -1;
+      videos.forEach((v, i) => {
+        if (v && (live < 0 || Math.abs(i - f) < Math.abs(live - f))) live = i;
+      });
       videos.forEach((v, i) => {
         if (!v) return;
-        const on = introAt > 0 && !pausedRef.current && cards[i].style.visibility === "visible";
+        const on = i === live && introAt > 0 && !pausedRef.current && cards[i].style.visibility === "visible";
         if (on && v.paused && v.dataset.blocked !== "true") {
           v.muted = true;
           // refused (e.g. low power mode): keep the poster, stop asking
@@ -319,7 +325,7 @@ function Helix({ title, front, onFront, onPlay, paused }: HelixProps) {
   const reel = reels[front];
 
   return (
-    <div ref={runRef} className="mroom__run">
+    <div ref={runRef} className="mroom__run" style={{ height: `${100 + LAST * SCROLL}vh` }}>
       <div ref={stageRef} className="mroom__stage">
         <span ref={sunRef} className="mroom__sky" aria-hidden="true" />
         <span className="mroom__haze" aria-hidden="true" />
@@ -334,6 +340,7 @@ function Helix({ title, front, onFront, onPlay, paused }: HelixProps) {
               type="button"
               tabIndex={-1}
               className={c.img ? "helix-card" : "helix-card helix-card--video"}
+              data-wide={(!c.img && reels[c.reel].width > reels[c.reel].height) || undefined}
               onClick={() => !dragged.current && onPlay(c.reel)}
             >
               {c.img ? (

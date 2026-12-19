@@ -2,13 +2,16 @@
 //
 // To add a reel: put its files in /public/motion/ and append an object here.
 // The helix grows by itself: one card per still, plus one playing card per reel.
+// The first two reels play side by side at the start; the rest are spread along it.
 //
 //   src     full video for the player (1080p, with sound)
 //   loop    small silent copy that plays on the helix (540p is plenty)
 //   poster  a still of the same shape, shown until the video plays
-//   frames  10 to 16 square stills, 540×540 WebP
+//   frames  8 to 16 square stills, 540×540 WebP
 //
-// Reels are shown as squares on the helix; the player keeps each one's real shape.
+// The helix is made of squares: a widescreen reel plays letterboxed on its
+// card, and its stills are cropped by hand so no words are cut. The player
+// keeps each reel's real shape.
 
 export type Reel = {
   id: string;
@@ -40,7 +43,32 @@ export const reels: Reel[] = [
     width: 1080,
     height: 1080,
     sound: true,
-    frames: stills("one", 16),
+    // not the first: it is the opening of the reel itself, playing right beside it
+    frames: stills("one", 16).slice(1),
+  },
+  {
+    id: "fiverr",
+    title: "Fiverr intro",
+    meta: "49 s · 1920×1080 · 2026",
+    src: "/motion/fiverr.mp4",
+    loop: "/motion/fiverr-loop.mp4",
+    poster: "/motion/fiverr-poster.webp",
+    width: 1920,
+    height: 1080,
+    sound: true,
+    frames: stills("fiverr", 9),
+  },
+  {
+    id: "circle",
+    title: "Circle concept promo",
+    meta: "25 s · 1920×1080 · 2026",
+    src: "/motion/circle.mp4",
+    loop: "/motion/circle-loop.mp4",
+    poster: "/motion/circle-poster.webp",
+    width: 1920,
+    height: 1080,
+    sound: true,
+    frames: stills("circle", 8),
   },
   {
     id: "motion-designer",

@@ -16,7 +16,7 @@
 }
 
 /* ---- stage ---- */
-.mroom__run { position: relative; height: 420vh; }
+.mroom__run { position: relative; } /* height: set per number of cards */
 .mroom__stage {
   --side: 320px; /* card layout size, set from the script (SHARP = 1.6× what you see) */
   position: sticky;
@@ -122,6 +122,9 @@
   object-fit: cover;
   pointer-events: none;
 }
+/* a widescreen reel: whole picture, a little above the middle, title below */
+.helix-card[data-wide] { background: #0b0b0f; }
+.helix-card[data-wide] video { object-fit: contain; object-position: 50% 32%; }
 .helix-card__tag {
   position: absolute;
   left: 13px;
